@@ -1,49 +1,74 @@
 # 📦 Gestor de Inventarios
 
-Sistema web para la gestión básica de inventarios desarrollado con **HTML, CSS y JavaScript Vanilla**.
+Aplicación web para la gestión y el control de inventarios, desarrollada con **HTML, CSS y JavaScript Vanilla**.
 
-El proyecto permite administrar productos desde una interfaz web sencilla, aplicando operaciones fundamentales de un sistema CRUD: **crear, consultar, actualizar y eliminar registros**.
+El sistema permite administrar productos, consultar existencias, identificar niveles bajos de stock y centralizar la información del inventario mediante una interfaz sencilla y funcional.
 
-Esta versión forma parte de mi proceso de aprendizaje en desarrollo de software y del proyecto formativo del programa **Programación de Aplicaciones y Servicios para la Nube**.
+Está orientado a evolucionar progresivamente hacia una solución de gestión empresarial para pequeñas y medianas empresas (pymes).
+
+El proyecto nació como una iniciativa de aprendizaje y desarrollo de software, con una visión de crecimiento hacia una arquitectura escalable, incorporando nuevas funcionalidades y tecnologías conforme evolucione el sistema.
+
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
+![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)
+![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-222222?style=for-the-badge&logo=github&logoColor=white)
+
+![Versión](https://img.shields.io/badge/Versión-v1.0.0-2563eb?style=flat-square)
+![Estado](https://img.shields.io/badge/Estado-Desarrollo_activo-238636?style=flat-square)
+[![Integración continua](https://github.com/carlossaenzz/Gestor-de-Inventarios/actions/workflows/ci.yml/badge.svg)](https://github.com/carlossaenzz/Gestor-de-Inventarios/actions/workflows/ci.yml)
+[![Licencia MIT](https://img.shields.io/badge/Licencia-MIT-green?style=flat-square)](./LICENSE)
+
+**[🚀 Demo en vivo](https://carlossaenzz.github.io/Gestor-de-Inventarios/)** | **[💻 Repositorio de código fuente](https://github.com/carlossaenzz/Gestor-de-Inventarios)** | **[📚 Documentación](./docs/README.md)**
 
 ---
 
-## 🚀 Versión
+## 🚀 Estado del proyecto
 
-**Versión actual: 1.0 en desarrollo**
+**Versión actual:** v1.0.0
 
-La versión 1.0 establece la base funcional del sistema de inventarios y la estructura sobre la cual se desarrollarán futuras funcionalidades.
+**Estado:** Funcional.
+
+La versión v1.0.0 establece la primera base funcional del Gestor de Inventarios, incorporando autenticación demostrativa, gestión de productos, operaciones CRUD, panel de administración y persistencia de datos en el navegador.
+
+El proyecto utiliza versionado semántico (SemVer) para organizar sus futuras actualizaciones, correcciones y nuevas funcionalidades de manera estructurada.
 
 ---
 
-## 🎯 Objetivo del proyecto
+## 🎯 Objetivo y alcance del proyecto
 
-Desarrollar una aplicación web que facilite el registro, la consulta, la actualización y el control de productos, permitiendo a pequeños negocios organizar su inventario y consultar la información de sus existencias de manera sencilla y centralizada.
+### Objetivo general
 
-El proyecto también tiene como objetivo aplicar conocimientos relacionados con:
+Desarrollar una aplicación web que facilite la gestión y el control de inventarios, permitiendo a pequeñas y medianas empresas organizar la información de sus productos, consultar existencias e identificar niveles bajos de stock, contribuyendo a mejorar el control operativo y la toma de decisiones.
 
-- Desarrollo web con HTML, CSS y JavaScript.
-- Metodología BEM para CSS.
-- Manipulación del DOM.
-- Persistencia de datos con `localStorage`.
-- Operaciones CRUD.
-- Git y GitHub.
-- Integración y despliegue continuo.
+### Alcance actual
+
+La versión v1.0.0 contempla la gestión básica de inventarios mediante el registro, consulta, actualización y eliminación de productos, la administración de usuarios, la visualización de información en un panel de control y la persistencia de datos en el navegador.
+
+El alcance del sistema se ampliará progresivamente conforme se incorporen nuevas funcionalidades y tecnologías.
 
 ---
 
 ## ⚙️ Funcionalidades
 
-El sistema incluye diferentes módulos y funcionalidades para la gestión del inventario.
+El Gestor de Inventarios está organizado en diferentes módulos funcionales que permiten gestionar el acceso al sistema, administrar productos y consultar información relacionada con las existencias del inventario.
 
-### 👤 Autenticación
+### 🌐 Página de inicio (Landing Page)
+
+- Presentación del producto.
+- Descripción de sus principales beneficios.
+- Acceso al inicio de sesión.
+- Acceso al registro de usuarios.
+
+### 👤 Autenticación y gestión de sesiones
 
 - Registro de usuarios.
 - Validación de datos.
 - Validación de usuarios duplicados.
 - Inicio de sesión.
-- Gestión de sesión con `localStorage`.
-- Protección de páginas privadas.
+- Gestión de sesión mediante `localStorage`.
+- Control de acceso a páginas privadas del lado del cliente.
 - Cierre de sesión.
 
 ### 📦 Gestión de productos
@@ -52,262 +77,270 @@ El módulo de inventario está diseñado alrededor de las operaciones CRUD:
 
 - **Crear:** registrar nuevos productos.
 - **Leer:** consultar y visualizar productos registrados.
-- **Actualizar:** modificar información de un producto.
+- **Actualizar:** modificar la información de un producto.
 - **Eliminar:** retirar productos del inventario.
 
-### 📊 Panel de administración
+### 📊 Panel de administración (Dashboard)
 
-El panel principal proporciona acceso a la información y herramientas de gestión del inventario.
+El panel de administración centraliza la información y las herramientas necesarias para la gestión del inventario.
 
 Actualmente incluye:
 
-- Gestión y listado de productos.
+- Navegación lateral entre las secciones del sistema.
+- Listado de productos registrados.
 - Registro de nuevos productos.
 - Edición de productos.
 - Eliminación de productos.
+- Identificación de productos con stock bajo.
 - Diseño responsive.
 
-En desarrollo:
+### 🚧 Funcionalidades pendientes
 
-- Resumen general del inventario.
-- Alertas de stock bajo.
+- Resumen general del inventario mediante indicadores.
 - Buscador de productos.
-- Filtro por categorías.
+- Filtros por categorías.
+- Visualización del nombre del usuario activo.
+- Visualización de fecha y hora.
+- Navegación activa dinámica entre las secciones del dashboard.
 
 ---
 
 ## 🛠️ Tecnologías utilizadas
 
-| Tecnología | Uso |
-|---|---|
-| HTML5 | Estructura semántica de la aplicación |
-| CSS3 | Diseño y estilos de la interfaz |
-| JavaScript | Lógica y comportamiento de la aplicación |
-| localStorage | Persistencia local de información |
-| Boxicons | Iconografía |
-| Git | Control de versiones |
-| GitHub | Repositorio y gestión del proyecto |
-| GitHub Actions | Integración y despliegue continuo |
-| GitHub Pages | Publicación de la aplicación |
+El Gestor de Inventarios utiliza tecnologías y herramientas orientadas al desarrollo web, la gestión del código fuente, la automatización de procesos y el despliegue de aplicaciones.
 
-El proyecto está desarrollado actualmente **sin frameworks ni backend externo**, con el objetivo de fortalecer los fundamentos de JavaScript antes de evolucionar hacia una arquitectura más avanzada.
+| Tecnología | Categoría | Uso en el proyecto |
+|---|---|---|
+| HTML5 | Frontend | Estructura semántica de las interfaces web |
+| CSS3 | Frontend | Diseño visual, estilos y adaptación responsive |
+| JavaScript Vanilla | Frontend | Lógica de negocio, validaciones y manipulación del DOM |
+| localStorage | Persistencia | Almacenamiento local de usuarios, productos y sesiones |
+| Boxicons | Iconografía | Representación visual de acciones y elementos de navegación |
+| Git | Control de versiones | Registro y seguimiento de cambios en el código fuente |
+| GitHub | Gestión de código | Alojamiento del repositorio y gestión del proyecto |
+| GitHub Actions | Automatización CI/CD | Validación del código y automatización del despliegue |
+| GitHub Pages | Hosting | Alojamiento y publicación de la aplicación web |
+
+### Enfoque tecnológico
+
+La versión actual está desarrollada con tecnologías web nativas, sin frameworks de frontend, backend externo ni bases de datos remotas.
+
+Este enfoque permite fortalecer los fundamentos del desarrollo web, mantener una estructura de código comprensible y establecer una base funcional para evolucionar progresivamente hacia una arquitectura cliente-servidor mediante la incorporación de servicios backend, API REST y bases de datos.
 
 ---
 
-## 🧱 Metodología de desarrollo
+## 🏗️ Arquitectura del sistema
 
-Para mantener el código organizado se utilizan algunas convenciones de desarrollo.
+El Gestor de Inventarios utiliza actualmente una arquitectura del lado del cliente (Client-Side Architecture), en la cual la interfaz, la lógica de aplicación y la persistencia de datos se ejecutan directamente en el navegador.
 
-### HTML
+El sistema mantiene una separación lógica de responsabilidades para facilitar la organización, el mantenimiento y la evolución progresiva del código fuente.
 
-Se utilizan etiquetas semánticas como:
+### Diagrama de arquitectura
 
-```html
-<header>
-<nav>
-<main>
-<section>
-<aside>
-<footer>
-```
+```mermaid
+flowchart TD
+    A[Usuario] --> B[Navegador web]
+    B --> C[Capa de presentación]
+    C <--> D[Capa de lógica de aplicación]
+    D <--> E[Capa de persistencia de datos]
 
-### CSS
-
-Las clases siguen la metodología **BEM (Block, Element, Modifier)**.
-
-Ejemplo:
-
-```css
-.dashboard {}
-
-.dashboard__header {}
-
-.dashboard__card {}
-
-.dashboard__nav-link {}
-
-.dashboard__nav-link--active {}
-```
-
-### JavaScript
-
-Se utiliza principalmente:
-
-- `camelCase`.
-- Funciones tradicionales.
-- Nombres descriptivos.
-- Separación de responsabilidades.
-- Comentarios para documentar bloques importantes de lógica.
-
-Ejemplo:
-
-```javascript
-function mostrarProductos() {
-  // Lógica para mostrar los productos registrados.
-}
+    C --- F[HTML5 y CSS3]
+    D --- G[JavaScript Vanilla]
+    E --- H[localStorage]
 ```
 
 ---
 
-## 📁 Estructura general
+## 📁 Estructura del proyecto
+
+El Gestor de Inventarios mantiene una estructura de directorios organizada por responsabilidades, facilitando el mantenimiento del código fuente, la gestión de recursos, la documentación técnica y la incorporación de nuevas funcionalidades.
 
 ```text
 Gestor-de-Inventarios/
+│
+├── .github/
+│   └── workflows/
+│       ├── ci.yml
+│       └── cd.yml
 │
 ├── assets/
 │   ├── icons/
 │   └── images/
 │
 ├── css/
-│   ├── login.css
 │   ├── dashboard.css
+│   ├── landing.css
+│   ├── login.css
 │   └── registro.css
-|   
-│
-├── js/
-│   ├── storage.js
-│   ├── login.js
-│   ├── registro.js
-│   ├── dashboard.js
-|   └── productos.js
-│
-├── pages/
-│   ├── registro.html
-│   └── dashboard.html
 │
 ├── docs/
-|   ├── visión/
-│   ├── requisitos/
-│   ├── casos-de-uso/
-│   ├── historias-de-usuario/
-│   ├── diseño/
-│   ├── pruebas/
-│   └── manuales/
+│   ├── 01-vision-alcance/
+│   ├── 02-requisitos/
+│   ├── 03-casos-de-uso/
+│   ├── 04-historias-de-usuario/
+│   ├── 05-diseno/
+│   ├── 06-modelo-datos/
+│   ├── 07-pruebas/
+│   ├── 08-manuales/
+│   └── README.md
 │
-├── login.html
+├── js/
+│   ├── dashboard.js
+│   ├── login.js
+│   ├── productos.js
+│   ├── registro.js
+│   └── storage.js
 │
+├── pages/
+│   ├── dashboard.html
+│   ├── login.html
+│   └── registro.html
+│
+├── .vscode/
+│   └── settings.json
+│
+├── .gitignore
+├── index.html
+├── LICENSE
 └── README.md
 ```
 
-> La estructura puede evolucionar conforme se incorporen nuevos módulos al proyecto.
-
 ---
 
-## 💾 Almacenamiento
+## 💻 Instalación y ejecución
 
-Actualmente el proyecto utiliza la API `localStorage` del navegador para almacenar información.
+El Gestor de Inventarios puede ejecutarse en un entorno de desarrollo local sin necesidad de instalar dependencias externas ni configurar servicios backend.
 
-Esto permite practicar la **persistencia de datos** sin necesidad de implementar todavía un servidor o una base de datos externa.
+### Requisitos previos
 
-Limitaciones: el almacenamiento es local al navegador y al origen web. Los datos no se sincronizan entre dispositivos, la autenticación implementada es demostrativa, por lo que no debe utilizarse para proteger información sensible en producción.
+- Git.
+- Navegador web moderno.
+- Editor de código, preferiblemente Visual Studio Code.
+- Servidor de desarrollo local, como Live Server.
 
-Ejemplo conceptual:
+### 1. Clonar el repositorio
 
-```javascript
-localStorage.setItem("productos", JSON.stringify(productos));
+```bash
+git clone https://github.com/carlossaenzz/Gestor-de-Inventarios.git
 ```
 
-Los datos almacenados pueden recuperarse posteriormente mediante:
+### 2. Acceder al directorio del proyecto
 
-```javascript
-JSON.parse(localStorage.getItem("productos"));
+```bash
+cd Gestor-de-Inventarios
+```
+
+### 3. Abrir el proyecto en Visual Studio Code
+
+```bash
+code .
+```
+
+### 4. Ejecutar la aplicación
+
+Abrir el archivo `index.html` utilizando la extensión Live Server de Visual Studio Code.
+
+La aplicación se ejecutará en el navegador mediante un servidor HTTP local.
+
+### Consideraciones del entorno
+
+- No requiere instalar dependencias mediante npm.
+- No requiere configurar variables de entorno.
+- No requiere una base de datos externa.
+- No requiere un servidor backend.
+- Los datos se almacenan mediante `localStorage` en el navegador.
+
+La información almacenada en el entorno de desarrollo local es independiente de la información almacenada en la versión publicada mediante GitHub Pages.
+
+---
+
+## ⚠️ Limitaciones actuales
+
+Debido a su arquitectura del lado del cliente, la versión actual presenta las siguientes limitaciones:
+
+- Persistencia de datos mediante `localStorage`.
+- Ausencia de backend y base de datos centralizada.
+- Autenticación y gestión de sesiones demostrativas.
+- Ausencia de sincronización entre dispositivos.
+- Sin gestión avanzada de roles, permisos y soporte multiempresa.
+- Sin mecanismos automatizados de respaldo y recuperación.
+
+> La versión actual está orientada al aprendizaje y la validación funcional. No se recomienda su utilización en producción ni para almacenar información sensible.
+
+---
+
+## 📚 Documentación del proyecto
+
+El Gestor de Inventarios cuenta con documentación técnica y funcional que registra las diferentes etapas del ciclo de vida del software, desde la identificación de necesidades y la definición de requisitos hasta el diseño, las pruebas y la elaboración de manuales.
+
+La documentación se encuentra organizada en el directorio [`docs/`](./docs/).
+
+### Índice de documentación
+
+| Documento | Descripción |
+|---|---|
+| [Visión y alcance](./docs/01-vision-alcance/) | Propósito, objetivos, alcance y visión del producto |
+| [Requisitos](./docs/02-requisitos/) | Especificación de requisitos funcionales y no funcionales |
+| [Casos de uso](./docs/03-casos-de-uso/) | Descripción de las interacciones entre los usuarios y el sistema |
+| [Historias de usuario](./docs/04-historias-de-usuario/) | Necesidades y funcionalidades desde la perspectiva del usuario |
+| [Diseño del sistema](./docs/05-diseno/) | Diseño de interfaces, diagramas y prototipos |
+| [Modelo de datos](./docs/06-modelo-datos/) | Definición y organización de las estructuras de datos del sistema |
+| [Pruebas de software](./docs/07-pruebas/) | Plan de pruebas, casos de prueba y evidencias de validación |
+| [Manuales](./docs/08-manuales/) | Manual técnico y manual de usuario |
+
+Para consultar el índice general de documentación, acceder al siguiente enlace:
+
+[Consultar documentación del proyecto](./docs/README.md)
+
+---
+
+## 🔄 Integración y despliegue continuo (CI/CD)
+
+El proyecto utiliza GitHub Actions para automatizar los procesos de validación del código fuente y publicación de la aplicación.
+
+| Workflow | Responsabilidad |
+|---|---|
+| [CI](./.github/workflows/ci.yml) | Validación automatizada de la sintaxis JavaScript |
+| [CD](./.github/workflows/cd.yml) | Despliegue de la aplicación mediante GitHub Pages |
+
+Para más información, consultar el [manual técnico](./docs/08-manuales/manual-tecnico.md).
+
+---
+
+## 🔄 Flujo general del sistema
+
+El siguiente diagrama representa el recorrido principal del usuario dentro del Gestor de Inventarios, desde el acceso a la aplicación hasta la gestión de productos.
+
+```mermaid
+flowchart TD
+    A[Página de inicio] --> B{¿Tiene una cuenta?}
+    B -->|No| C[Registro de usuario]
+    B -->|Sí| D[Inicio de sesión]
+    C --> D
+    D --> E{¿Credenciales válidas?}
+    E -->|No| D
+    E -->|Sí| F[Creación de sesión]
+    F --> G[Dashboard]
+    G --> H[Gestión de inventario]
+
+    H --> I[Crear producto]
+    H --> J[Consultar productos]
+    H --> K[Actualizar producto]
+    H --> L[Eliminar producto]
+
+    G --> M[Cerrar sesión]
+    M --> D
 ```
 
 ---
 
-## 📚 Documentación
+## 📄 Licencia
 
-Además del código fuente, el proyecto cuenta con documentación relacionada con diferentes etapas del desarrollo de software.
+Este proyecto se encuentra bajo los términos de la **licencia MIT**.
 
-La documentación se encuentra en la carpeta:
+Copyright © 2026 Carlos Saenz.
 
-```text
-/docs
-```
-
-Entre los documentos desarrollados se encuentran:
-
-- Visión y alcance del proyecto.
-- Requisitos funcionales.
-- Requisitos no funcionales.
-- Historias de usuario.
-- Casos de uso.
-- Diagramas.
-- Diseño del sistema.
-- Pruebas.
-- Manual de usuario.
-- Manual técnico.
-
-Esta documentación permite registrar no solamente el resultado final, sino también el proceso seguido durante el desarrollo del sistema.
-
----
-
-## 🌐 Aplicación web
-
-[Acceder al Gestor de Inventarios](https://carlossaenzz.github.io/Gestor-de-Inventarios/login.html)
-
-La aplicación se encuentra publicada mediante GitHub Pages.
-
-## 🔄 Integración y despliegue continuo
-
-El proyecto incorpora GitHub Actions para automatizar tareas relacionadas con la integración continua y el despliegue.
-
-El proceso contempla la validación del proyecto mediante un workflow de CI y la publicación controlada de la aplicación en GitHub Pages mediante un workflow de CD.
-
----
-
-## 🔄 Flujo general
-
-```text
-Registro
-   ↓
-Inicio de sesión
-   ↓
-Validación de usuario
-   ↓
-Creación de sesión
-   ↓
-Dashboard
-   ↓
-Gestión de inventario
-   ↓
-Crear / Consultar / Editar / Eliminar productos
-```
-
----
-
-## 🗺️ Evolución del proyecto
-
-El Gestor de Inventarios está planteado para evolucionar progresivamente.
-
-### Versión 1.0
-
-Base del sistema:
-
-- Autenticación.
-- Sesiones.
-- Dashboard.
-- Gestión de productos.
-- Persistencia con localStorage.
-- Operaciones CRUD.
-
-### Próximas versiones
-
-Entre las funcionalidades que pueden incorporarse posteriormente se encuentran:
-
-- Categorías de productos.
-- Proveedores.
-- Movimientos de entrada y salida.
-- Historial de inventario.
-- Control avanzado de stock.
-- Reportes.
-- Roles y permisos.
-- Base de datos.
-- API REST.
-- Backend.
-- Autenticación del lado del servidor.
-- Despliegue en infraestructura cloud.
-- Soporte para múltiples empresas.
+Para conocer las condiciones de uso y licenciamiento del software, consultar el archivo [LICENSE](./LICENSE).
 
 ---
 
@@ -317,6 +350,4 @@ Entre las funcionalidades que pueden incorporarse posteriormente se encuentran:
 
 GitHub: [@carlossaenzz](https://github.com/carlossaenzz)
 
-Gestor de Inventarios v1.0 — Proyecto de desarrollo web en evolución.
-
----
+**Gestor de Inventarios** — Software en desarrollo activo, orientado a la gestión de inventarios y su evolución hacia soluciones empresariales.
