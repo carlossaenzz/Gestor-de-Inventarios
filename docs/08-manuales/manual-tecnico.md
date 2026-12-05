@@ -1,1391 +1,1406 @@
-# Manual Técnico — CRUD Inventario
 
-**Proyecto:** CRUD Inventario  
-**Producto:** Sistema Web de Gestión de Inventarios  
-**Versión documental:** 1.0  
-**Estado:** Documentación técnica inicial / proyecto en desarrollo  
-**Repositorio:** `CRUD-Inventario`
+# Manual técnico — Gestor de Inventarios
+
+**Proyecto:** Gestor de Inventarios  
+**Producto:** Sistema web de gestión de inventarios  
+**Versión funcional de referencia:** v1.0.0  
+**Estado:** Funcional, en evolución y mantenimiento  
+**Repositorio:** [Gestor-de-Inventarios](https://github.com/carlossaenzz/Gestor-de-Inventarios)
 
 ---
 
 ## 1. Introducción
 
-Este manual técnico describe la estructura, arquitectura, tecnologías, organización interna, modelo de datos, persistencia, control de versiones, pruebas y lineamientos de mantenimiento del proyecto **CRUD Inventario**.
+El presente manual técnico describe la organización, arquitectura, tecnologías, funcionamiento interno, configuración, ejecución y mantenimiento del Gestor de Inventarios.
 
-El proyecto está orientado a construir progresivamente un sistema web de gestión de inventarios para pequeñas y medianas empresas, utilizando inicialmente tecnologías web fundamentales y una arquitectura completamente del lado del cliente.
+Está dirigido a desarrolladores y futuros colaboradores que necesiten comprender el funcionamiento del software, incorporarse al proyecto, resolver problemas técnicos o participar en su evolución.
 
-La versión 1.0 se desarrollará con **HTML, CSS y JavaScript**, utilizando **localStorage** como mecanismo de persistencia local.
+La versión v1.0.0 constituye una primera implementación funcional basada en tecnologías web fundamentales y persistencia local.
 
-Este documento deberá actualizarse cuando cambie la estructura del sistema, se agreguen nuevas funcionalidades o se incorpore una nueva arquitectura.
+El producto evolucionará progresivamente hacia una plataforma modular de gestión de inventarios y operaciones empresariales, con servicios backend, persistencia centralizada y capacidades multiempresa.
 
----
-
-## 2. Objetivo del manual técnico
-
-El objetivo de este documento es servir como referencia técnica para comprender cómo está organizado y cómo debe evolucionar el sistema.
-
-Permite documentar:
-
-- Tecnologías utilizadas.
-- Estructura de carpetas.
-- Responsabilidad de los archivos.
-- Arquitectura de la versión 1.0.
-- Modelo de datos.
-- Persistencia mediante localStorage.
-- Flujo de autenticación.
-- Funcionamiento del CRUD de productos.
-- Convenciones de desarrollo.
-- Control de versiones con Git.
-- Pruebas.
-- Seguridad y limitaciones.
-- Procedimiento de ejecución local.
-- Mantenimiento.
-- Evolución futura.
+Las tecnologías y funcionalidades futuras deberán distinguirse de aquellas que se encuentran implementadas actualmente.
 
 ---
 
-## 3. Descripción técnica del proyecto
+## 2. Objetivos del manual
 
-CRUD Inventario es una aplicación web diseñada para administrar productos mediante las operaciones fundamentales:
+- Facilitar la comprensión técnica del sistema.
+- Describir las tecnologías utilizadas.
+- Identificar la responsabilidad de los componentes.
+- Orientar la configuración del entorno de desarrollo.
+- Facilitar la ejecución local del proyecto.
+- Explicar el funcionamiento de la persistencia y autenticación.
+- Documentar los procesos de integración y despliegue.
+- Facilitar la identificación y resolución de problemas técnicos.
+- Orientar el mantenimiento y evolución de la aplicación.
+- Facilitar la incorporación de nuevos desarrolladores.
+- Conservar el conocimiento técnico del producto.
 
-- **Create:** registrar productos.
-- **Read:** consultar productos.
-- **Update:** actualizar productos.
-- **Delete:** eliminar productos.
+---
 
-La versión 1.0 también contempla:
+## 3. Descripción técnica del sistema
 
-- Registro de usuario.
+El Gestor de Inventarios es una aplicación web que permite administrar productos y existencias mediante operaciones CRUD.
+
+| Operación | Descripción |
+|---|---|
+| Create | Registrar productos. |
+| Read | Consultar productos. |
+| Update | Actualizar productos. |
+| Delete | Eliminar productos. |
+
+La versión v1.0.0 incorpora una página de presentación pública, interfaces de registro e inicio de sesión, un dashboard y funcionalidades básicas de administración de inventarios.
+
+### 3.1. Capacidades actuales
+
+- Página de inicio pública.
+- Registro local de usuarios.
 - Inicio de sesión.
+- Gestión de sesión local.
+- Control de acceso demostrativo.
 - Dashboard.
-- Búsqueda de productos.
-- Categorías.
-- Control de existencias.
-- Stock mínimo.
-- Alertas de stock bajo.
-- Cierre de sesión.
-- Persistencia local.
-
-La aplicación no contará inicialmente con servidor backend ni base de datos remota.
-
----
-
-# 4. Tecnologías utilizadas
-
-## 4.1 HTML
-
-HTML será utilizado para definir la estructura de las páginas y componentes visuales.
-
-Entre sus responsabilidades se encuentran:
-
-- Formularios.
-- Tablas.
-- Botones.
-- Campos de entrada.
-- Navegación.
-- Contenedores.
-- Textos.
-- Elementos semánticos.
-
----
-
-## 4.2 CSS
-
-CSS será utilizado para controlar la presentación visual del sistema.
-
-Permitirá definir:
-
-- Colores.
-- Tipografía.
-- Distribución.
-- Formularios.
-- Botones.
-- Dashboard.
-- Tabla de productos.
-- Estados visuales.
-- Diseño adaptable.
-
-Los estilos deberán mantenerse separados según la pantalla o responsabilidad correspondiente.
-
----
-
-## 4.3 JavaScript
-
-JavaScript será responsable del comportamiento y la lógica de la aplicación.
-
-Entre sus funciones estarán:
-
-- Manipulación del DOM.
-- Validación de formularios.
-- Registro de usuarios.
-- Inicio de sesión.
-- Gestión de sesiones.
 - Registro de productos.
-- Consulta.
-- Edición.
-- Eliminación.
-- Búsqueda.
+- Consulta de productos.
+- Actualización de productos.
+- Eliminación de productos.
 - Control de existencias.
-- Cálculo de stock bajo.
-- Persistencia mediante localStorage.
+- Definición de stock mínimo.
+- Alertas de stock bajo.
+- Persistencia local.
+- Cierre de sesión.
+
+### 3.2. Mejoras pendientes
+
+- Indicadores dinámicos del inventario.
+- Información del usuario activo.
+- Identificación dinámica de la sección activa.
+- Búsqueda funcional de productos.
+- Filtrado por categorías.
+- Revisión de la clasificación de productos.
+- Visualización de fecha y hora.
+- Mejoras de accesibilidad.
+- Mejoras de diseño adaptable.
+
+El estado detallado de cada funcionalidad deberá consultarse en la documentación de requisitos funcionales.
+
+La existencia de una interfaz, botón o componente visual no implica necesariamente que su comportamiento se encuentre implementado.
 
 ---
 
-## 4.4 localStorage
+## 4. Tecnologías y herramientas
 
-`localStorage` será utilizado como mecanismo de persistencia para la versión 1.0.
+### 4.1. Tecnologías actuales
 
-Permitirá conservar información en el navegador incluso después de recargar la página.
+| Tecnología | Responsabilidad |
+|---|---|
+| HTML5 | Estructura semántica de las interfaces. |
+| CSS3 | Presentación visual y distribución de componentes. |
+| JavaScript | Comportamiento, validaciones y lógica de aplicación. |
+| DOM | Interacción dinámica con las interfaces. |
+| Web Storage API | Acceso al almacenamiento del navegador. |
+| localStorage | Persistencia local de información. |
+| JSON | Representación y serialización de datos. |
+| Boxicons | Iconografía de las interfaces. |
 
-Se utilizará para almacenar:
+La aplicación utiliza JavaScript vanilla y no depende actualmente de frameworks frontend.
 
-- Usuarios.
-- Productos.
-- Sesión activa.
+### 4.2. Herramientas de desarrollo
 
-Esta solución es adecuada para aprendizaje y prototipado, pero no debe considerarse una base de datos empresarial.
+| Herramienta | Propósito |
+|---|---|
+| Visual Studio Code | Edición del código fuente. |
+| Live Server | Ejecución local durante el desarrollo. |
+| Git | Control de versiones. |
+| GitHub | Repositorio remoto y colaboración. |
+| GitHub Actions | Automatización de procesos. |
+| GitHub Pages | Publicación de la aplicación. |
+| Developer Tools | Inspección y depuración del navegador. |
+| Trello | Planificación y seguimiento del trabajo. |
+| Figma | Diseño y prototipado de futuras interfaces. |
 
----
+### 4.3. Dependencias
 
-## 4.5 Git
+La aplicación no requiere actualmente:
 
-Git será utilizado como sistema de control de versiones.
+- Instalación de un servidor backend.
+- Instalación de una base de datos.
+- Instalación de frameworks.
+- Instalación de paquetes npm para su ejecución en el navegador.
+- Un proceso de compilación o empaquetado.
 
-Permitirá:
+Node.js se utiliza en el proceso de integración continua para comprobar la sintaxis de los archivos JavaScript.
 
-- Registrar cambios.
-- Mantener historial.
-- Crear commits.
-- Recuperar versiones anteriores.
-- Controlar la evolución del proyecto.
-
----
-
-## 4.6 GitHub
-
-GitHub será utilizado como repositorio remoto.
-
-Permitirá:
-
-- Respaldar el código.
-- Mantener documentación.
-- Visualizar historial.
-- Compartir el proyecto.
-- Utilizar el proyecto como parte del portafolio.
-
-La conexión del repositorio se realizará mediante SSH.
-
----
-
-## 4.7 Visual Studio Code
-
-Visual Studio Code será el editor principal utilizado durante el desarrollo.
+La iconografía externa puede requerir conexión a internet cuando se obtiene mediante una CDN.
 
 ---
 
-## 4.8 Live Server
+## 5. Arquitectura técnica actual
 
-Live Server podrá utilizarse para ejecutar el proyecto localmente desde Visual Studio Code y recargar automáticamente los cambios durante el desarrollo.
+La versión v1.0.0 utiliza una arquitectura completamente del lado del cliente.
 
----
+La aplicación se organiza conceptualmente en tres capas de responsabilidad.
 
-# 5. Arquitectura inicial
+| Capa | Tecnología | Responsabilidad |
+|---|---|---|
+| Presentación | HTML y CSS | Interfaces y componentes visuales. |
+| Lógica de aplicación | JavaScript | Comportamiento, validaciones y operaciones. |
+| Persistencia | localStorage y JSON | Almacenamiento y recuperación de datos. |
 
-La versión 1.0 utilizará una arquitectura completamente del lado del cliente.
+### 5.1. Representación conceptual
 
 ```text
 Usuario
-   ↓
-Interfaz
+   |
+   v
+Presentación
 HTML + CSS
-   ↓
+   |
+   v
 Lógica de aplicación
 JavaScript
-   ↓
-Persistencia
-localStorage
+   |
+   v
+Persistencia local
+localStorage + JSON
 ```
 
-No existirán inicialmente:
+Las tres capas se ejecutan dentro del entorno del navegador.
 
-- Backend.
-- API.
-- Servidor de aplicación.
-- Base de datos SQL.
-- Base de datos NoSQL remota.
-- Autenticación empresarial.
-- Sincronización entre dispositivos.
+Esta separación representa una organización lógica de responsabilidades, no una arquitectura de tres servidores independientes.
+
+### 5.2. Publicación web
+
+```text
+Repositorio de GitHub
+          |
+          v
+    GitHub Pages
+          |
+          v
+       Navegador
+          |
+          v
+     localStorage
+```
+
+GitHub Pages distribuye los archivos estáticos de la aplicación.
+
+No ejecuta la lógica de negocio del inventario ni proporciona una base de datos para almacenar usuarios o productos.
+
+La información generada por los usuarios permanece en el almacenamiento de sus respectivos navegadores.
+
+La arquitectura completa se encuentra documentada en [Diseño y arquitectura](../05-diseno/diseno.md).
 
 ---
 
-# 6. Estructura del proyecto
-
-La estructura actual del proyecto es:
+## 6. Estructura del proyecto
 
 ```text
-CRUD-Inventario/
+Gestor-de-Inventarios/
 │
-├── index.html
-├── LICENSE
-├── README.md
+├── .github/
+│   └── workflows/
+│       ├── ci.yml
+│       └── cd.yml
+│
+├── .vscode/
+│   └── settings.json
+│
+├── assets/
+│   ├── icons/
+│   │   └── Favicon-cubo.png
+│   └── images/
+│
 ├── css/
-│   ├── style.css
 │   ├── dashboard.css
-│   └── productos.css
-│
-├── image/
+│   ├── landing.css
+│   ├── login.css
+│   └── registro.css
 │
 ├── js/
+│   ├── dashboard.js
 │   ├── login.js
 │   ├── productos.js
+│   ├── registro.js
 │   └── storage.js
 │
 ├── pages/
 │   ├── dashboard.html
-│   └── productos.html
+│   ├── login.html
+│   └── registro.html
 │
-└── docs/
-    ├── 00-documentacion-original/
-    ├── 01-vision-alcance/
-    ├── 02-requisitos/
-    ├── 03-casos-de-uso/
-    ├── 04-historias-de-usuario/
-    ├── 05-diseno/
-    ├── 06-modelo-datos/
-    ├── 07-pruebas/
-    └── 08-manuales/
+├── docs/
+│   ├── 01-vision-alcance/
+│   ├── 02-requisitos/
+│   ├── 03-casos-de-uso/
+│   ├── 04-historias-de-usuario/
+│   ├── 05-diseno/
+│   ├── 06-modelo-datos/
+│   ├── 07-pruebas/
+│   ├── 08-manuales/
+│   └── README.md
+│
+├── .gitignore
+├── index.html
+├── LICENSE
+└── README.md
 ```
 
-La estructura puede evolucionar cuando aparezcan nuevas necesidades.
+### 6.1. Responsabilidades de los directorios
+
+| Directorio o archivo | Responsabilidad |
+|---|---|
+| `.github/workflows/` | Configuración de integración y despliegue continuo. |
+| `.vscode/` | Configuración del entorno de desarrollo. |
+| `assets/` | Recursos gráficos y visuales. |
+| `assets/icons/` | Iconos y favicon. |
+| `assets/images/` | Imágenes de la aplicación. |
+| `css/` | Hojas de estilo. |
+| `js/` | Comportamiento y lógica de aplicación. |
+| `pages/` | Interfaces internas y de autenticación. |
+| `docs/` | Documentación funcional y técnica. |
+| `.gitignore` | Exclusiones del control de versiones. |
+| `index.html` | Punto de entrada público. |
+| `LICENSE` | Condiciones de utilización del código. |
+| `README.md` | Presentación general del proyecto. |
+
+La estructura deberá evolucionar cuando las responsabilidades y necesidades del sistema lo justifiquen.
 
 ---
 
-# 7. Responsabilidad de los archivos principales
+## 7. Interfaces HTML
 
-## 7.1 `index.html`
+### 7.1. index.html
 
-Será inicialmente la página de entrada al sistema.
+Página de inicio pública del producto.
 
-Su responsabilidad principal será mostrar el formulario de inicio de sesión.
+Responsabilidades:
 
-También permite navegar hacia el registro de usuario.
+- Presentar el Gestor de Inventarios.
+- Comunicar sus beneficios principales.
+- Proporcionar acceso al inicio de sesión.
+- Proporcionar acceso al registro de usuarios.
+- Servir como punto de entrada de la aplicación publicada.
 
----
+### 7.2. pages/login.html
 
-## 7.2 `pages/dashboard.html`
+Interfaz de autenticación.
 
-Será la pantalla principal después del inicio de sesión.
+Responsabilidades:
 
-Podrá mostrar información como:
+- Solicitar las credenciales del usuario.
+- Presentar el formulario de acceso.
+- Proporcionar navegación hacia el registro.
+- Mostrar mensajes relacionados con la autenticación.
 
-- Total de productos.
-- Productos con stock bajo.
-- Número de categorías.
-- Acceso al módulo de productos.
-- Acceso a otras funciones.
-- Opción para cerrar sesión.
+### 7.3. pages/registro.html
 
----
+Interfaz de creación de cuentas.
 
-## 7.3 `pages/productos.html`
+Responsabilidades:
 
-Será la pantalla principal para administrar productos.
+- Solicitar los datos necesarios para el registro.
+- Presentar los campos de credenciales.
+- Mostrar mensajes de validación.
+- Proporcionar navegación hacia el inicio de sesión.
 
-Permitirá:
+### 7.4. pages/dashboard.html
 
-- Registrar.
-- Consultar.
-- Editar.
-- Eliminar.
-- Buscar.
-- Visualizar existencias.
-- Identificar productos con stock bajo.
+Interfaz principal después del inicio de sesión.
 
----
+Su estructura contempla:
 
-# 8. Archivos CSS
+- Barra lateral de navegación.
+- Encabezado.
+- Sección de resumen.
+- Sección de alertas.
+- Catálogo de productos.
+- Formularios y acciones de inventario.
+- Información del usuario.
+- Opción de cierre de sesión.
 
-## 8.1 `css/style.css`
-
-Contendrá los estilos generales y los relacionados principalmente con la pantalla de autenticación.
-
-Podrá incluir:
-
-- Tipografía.
-- Variables visuales.
-- Estilos generales.
-- Login.
-- Formularios.
-- Botones.
+Algunos componentes visuales podrán existir antes de que su comportamiento dinámico se encuentre completamente implementado.
 
 ---
 
-## 8.2 `css/dashboard.css`
+## 8. Hojas de estilo CSS
 
-Contendrá los estilos específicos del dashboard.
+| Archivo | Responsabilidad |
+|---|---|
+| `landing.css` | Diseño de la página de inicio pública. |
+| `login.css` | Diseño de la interfaz de inicio de sesión. |
+| `registro.css` | Diseño de la interfaz de registro. |
+| `dashboard.css` | Diseño de la interfaz principal y sus componentes. |
 
----
-
-## 8.3 `css/productos.css`
-
-Contendrá los estilos específicos relacionados con:
-
-- Tabla de productos.
-- Formularios de producto.
-- Botones de acciones.
-- Indicadores de stock.
-- Buscador.
-
----
-
-# 9. Archivos JavaScript
-
-## 9.1 `js/login.js`
-
-Será responsable de la lógica relacionada con usuarios y autenticación local.
-
-Funciones Implementadas:
-
-- Registrar usuario.
-- Validar formulario de registro.
-- Verificar usuario duplicado.
-- Validar credenciales.
-- Iniciar sesión.
-- Crear sesión local.
-- Verificar sesión.
-- Cerrar sesión.
-- Redirigir al usuario.
-
----
-
-## 9.2 `js/productos.js`
-
-Será responsable de la lógica del inventario.
-
-Funciones previstas:
-
-- Crear producto.
-- Validar producto.
-- Comprobar código duplicado.
-- Mostrar productos.
-- Buscar productos.
-- Seleccionar producto.
-- Editar producto.
-- Actualizar producto.
-- Eliminar producto.
-- Confirmar eliminación.
-- Calcular estado del stock.
-- Mostrar alertas de stock bajo.
-
----
-
-## 9.3 `js/storage.js`
-
-Será responsable de centralizar el acceso a `localStorage`.
-
-Su objetivo será evitar que la lógica de almacenamiento quede repetida por todo el proyecto.
-
-Funciones previstas:
-
-- Leer usuarios.
-- Guardar usuarios.
-- Leer productos.
-- Guardar productos.
-- Leer sesión.
-- Guardar sesión.
-- Eliminar sesión.
-- Convertir objetos mediante JSON.
-
----
-
-# 10. Modelo de datos
-
-La versión 1.0 utiliza tres estructuras principales:
-
-1. Usuario.
-2. Producto.
-3. Sesión.
-
-La documentación completa se encuentra en:
-
-```text
-docs/06-modelo-datos/
-```
-
----
-
-# 11. Modelo Usuario
-
-Estructura conceptual:
-
-```js
-const usuario = {
-  id: 1,
-  nombre: "Usuario",
-  email: "usuario@correo.com",
-  username: "usuario",
-  password: "********",
-  rol: "administrador",
-  fechaRegistro: "2026-08-29"
-};
-```
-
-## Campos
-
-| Campo | Tipo | Descripción |
-|---|---|---|
-| `id` | Number/String | Identificador único |
-| `nombre` | String | Nombre del usuario |
-| `email` | String | Correo |
-| `username` | String | Nombre de acceso |
-| `password` | String | Contraseña de la versión local |
-| `rol` | String | Rol del usuario |
-| `fechaRegistro` | String | Fecha de registro |
-
----
-
-# 12. Modelo Producto
-
-Estructura conceptual:
-
-```js
-const producto = {
-  id: 1,
-  codigo: "P001",
-  nombre: "Arroz 1 kg",
-  categoria: "Alimentos",
-  precio: 4500,
-  cantidad: 20,
-  stockMinimo: 5,
-  fechaCreacion: "2026-08-29",
-  fechaActualizacion: null
-};
-```
-
-## Campos
-
-| Campo | Tipo | Descripción |
-|---|---|---|
-| `id` | Number/String | Identificador interno |
-| `codigo` | String | Código único visible |
-| `nombre` | String | Nombre |
-| `categoria` | String | Categoría |
-| `precio` | Number | Precio |
-| `cantidad` | Number | Existencias |
-| `stockMinimo` | Number | Mínimo recomendado |
-| `fechaCreacion` | String | Fecha de creación |
-| `fechaActualizacion` | String/null | Última actualización |
-
----
-
-# 13. Modelo Sesión
-
-Estructura conceptual:
-
-```js
-const sesion = {
-  usuarioId: 1,
-  username: "usuario",
-  fechaInicio: "2026-08-29"
-};
-```
-
-La sesión permitirá determinar si un usuario se encuentra autenticado.
-
----
-
-# 14. Identificador interno y código del producto
-
-`id` y `codigo` tienen responsabilidades diferentes.
-
-## `id`
-
-Identificador interno de la aplicación.
+Las clases CSS utilizan la metodología BEM como referencia para mantener una estructura de nombres comprensible y organizada.
 
 Ejemplo:
 
-```text
-1
-2
-3
+```css
+.dashboard {}
+
+.dashboard__header {}
+
+.dashboard__card {}
+
+.dashboard__nav-link {}
+
+.dashboard__nav-link--active {}
 ```
 
-## `codigo`
+### 8.1. Identidad visual
 
-Identificador visible relacionado con el producto.
+La interfaz utiliza como referencias visuales:
 
-Ejemplo:
+| Propiedad | Valor de referencia |
+|---|---|
+| Color primario | `#2563eb` |
+| Color de borde | `#e5e7eb` |
+| Radio de borde | `10px` |
+| Sombra | `0 2px 6px rgba(0, 0, 0, 0.05)` |
 
-```text
-P001
-P002
-P003
-```
+Los criterios visuales, componentes, prototipos y futuras decisiones del sistema de diseño se encuentran en la documentación de diseño.
 
-El código no deberá repetirse.
+Cuando aumente la cantidad de pantallas, podrá evaluarse la creación de estilos compartidos, variables CSS y componentes reutilizables.
 
 ---
 
-# 15. Categorías
+## 9. Archivos JavaScript
 
-En la versión 1.0 una categoría será almacenada directamente dentro del producto.
+### 9.1. js/login.js
 
-Ejemplo:
+Responsabilidad principal: autenticación local.
 
-```js
-categoria: "Alimentos"
-```
+Área funcional:
 
-No existirá todavía una entidad independiente `Categoria`.
+- Captura de datos del formulario.
+- Validación de credenciales.
+- Consulta de usuarios registrados.
+- Gestión del inicio de sesión.
+- Redirección hacia el dashboard.
+- Comunicación de errores de autenticación.
 
-En versiones futuras podrá implementarse un CRUD específico de categorías.
+### 9.2. js/registro.js
 
----
+Responsabilidad principal: registro local de usuarios.
 
-# 16. Estado del stock
+Área funcional:
 
-El estado no será almacenado directamente.
+- Captura de datos de registro.
+- Validación de campos.
+- Comprobación de datos duplicados.
+- Confirmación de contraseña.
+- Registro de usuarios.
+- Navegación posterior al registro.
 
-Será calculado mediante:
+### 9.3. js/dashboard.js
 
-```js
-producto.cantidad <= producto.stockMinimo
-```
+Responsabilidad principal: comportamiento de la interfaz interna.
 
-Si se cumple:
+Área funcional:
 
-```text
-Stock bajo
-```
+- Comprobación de la sesión activa.
+- Control de acceso a la interfaz.
+- Gestión del cierre de sesión.
+- Coordinación de componentes del dashboard.
+- Integración de funcionalidades del inventario.
+- Actualización de información visual.
 
-Si no:
+Las mejoras pendientes relacionadas con indicadores, información del usuario y navegación dinámica deberán incorporarse progresivamente.
 
-```text
-Stock disponible
-```
+### 9.4. js/productos.js
 
-Esto evita duplicar información que puede calcularse a partir de datos existentes.
+Área de responsabilidad: operaciones de inventario.
 
----
+Comprende o podrá comprender:
 
-# 17. Persistencia mediante localStorage
+- Registro de productos.
+- Consulta de productos.
+- Validaciones.
+- Edición.
+- Actualización.
+- Eliminación.
+- Control de existencias.
+- Búsqueda y filtrado.
+- Evaluación del stock mínimo.
 
-Se utilizarán inicialmente las siguientes claves:
+La distribución exacta de estas operaciones entre `productos.js` y `dashboard.js` deberá mantenerse conforme a la implementación real.
 
-```text
-crudInventario_usuarios
-crudInventario_productos
-crudInventario_sesion
-```
+### 9.5. js/storage.js
 
-## 17.1 Usuarios
+Área de responsabilidad: acceso a la persistencia local.
 
-```text
-crudInventario_usuarios
-```
+Comprende operaciones relacionadas con:
 
-Contendrá una colección de usuarios.
+- Lectura de información almacenada.
+- Escritura de información.
+- Gestión de usuarios.
+- Gestión de productos.
+- Gestión de sesiones.
+- Serialización y recuperación de datos.
 
-## 17.2 Productos
+Se procurará centralizar progresivamente las operaciones de almacenamiento para evitar duplicaciones innecesarias.
 
-```text
-crudInventario_productos
-```
-
-Contendrá la colección de productos.
-
-## 17.3 Sesión
-
-```text
-crudInventario_sesion
-```
-
-Contendrá información de la sesión activa.
-
----
-
-# 18. Serialización JSON
-
-`localStorage` almacena información como texto.
-
-Por esta razón será necesario convertir objetos y arrays.
-
-## Guardar
-
-```js
-const datosJSON = JSON.stringify(datos);
-localStorage.setItem("clave", datosJSON);
-```
-
-## Recuperar
-
-```js
-const datosJSON = localStorage.getItem("clave");
-const datos = JSON.parse(datosJSON);
-```
-
-La implementación definitiva deberá incluir validaciones para manejar datos inexistentes o inválidos.
+La existencia de este archivo no implica que todas las operaciones de persistencia se encuentren centralizadas actualmente.
 
 ---
 
-# 19. Flujo de registro
+## 10. Modelo de datos
 
-Flujo conceptual:
+La aplicación utiliza tres estructuras conceptuales principales.
 
-```text
-Usuario abre registro
-        ↓
-Completa formulario
-        ↓
-JavaScript valida datos
-        ↓
-¿Datos válidos?
-   │
-   ├── No → mostrar error
-   │
-   └── Sí
-        ↓
-Comprobar usuario duplicado
-        ↓
-Crear objeto Usuario
-        ↓
-Agregar al array
-        ↓
-Guardar en localStorage
-        ↓
-Mostrar confirmación
-        ↓
-Ir al login
-```
+| Estructura | Responsabilidad |
+|---|---|
+| Usuario | Representar una cuenta registrada. |
+| Producto | Representar un artículo del inventario. |
+| Sesión | Representar el acceso activo de un usuario. |
 
----
+Los atributos, tipos, restricciones y relaciones se encuentran definidos en el [Modelo de datos](../06-modelo-datos/modelo-datos.md).
 
-# 20. Flujo de inicio de sesión
+### 10.1. Identificación de productos
 
-```text
-Usuario
-   ↓
-Ingresa credenciales
-   ↓
-JavaScript valida campos
-   ↓
-Busca usuario registrado
-   ↓
-¿Credenciales correctas?
-   │
-   ├── No → mensaje de error
-   │
-   └── Sí
-        ↓
-Crear sesión
-        ↓
-Guardar sesión
-        ↓
-Redirigir al dashboard
-```
+El identificador interno y el código visible del producto cumplen responsabilidades diferentes.
+
+- `id`: identificación interna del registro.
+- `codigo`: identificación visible utilizada en la gestión del inventario.
+
+Las restricciones de unicidad deberán respetar las reglas de negocio correspondientes.
+
+### 10.2. Categorías
+
+La representación inicial contempla la categoría como un atributo del producto.
+
+La implementación futura podrá incorporar entidades independientes de categorías y subcategorías.
+
+### 10.3. Evolución del modelo
+
+La incorporación de movimientos, proveedores, compras, producción, almacenes y organizaciones requerirá ampliar las estructuras de datos.
+
+Las decisiones relacionadas con bases de datos, relaciones, restricciones y migraciones deberán documentarse durante el diseño técnico correspondiente.
 
 ---
 
-# 21. Flujo CRUD de productos
+## 11. Persistencia mediante localStorage
 
-## Crear
+La versión actual utiliza el almacenamiento proporcionado por el navegador.
+
+`localStorage` permite almacenar información mediante pares de clave y valor.
+
+Los valores se almacenan como cadenas de texto.
+
+### 11.1. Serialización
+
+Los objetos y arrays deberán convertirse a texto JSON para almacenarse.
+
+Ejemplo ilustrativo:
+
+```javascript
+// Convertir la colección de productos a texto JSON.
+const productosJSON = JSON.stringify(productos);
+
+// Guardar la información en el navegador.
+localStorage.setItem("productos", productosJSON);
+```
+
+### 11.2. Recuperación
+
+```javascript
+// Recuperar la información almacenada.
+const productosJSON = localStorage.getItem("productos");
+
+// Convertir el texto JSON nuevamente en un array.
+const productos = JSON.parse(productosJSON) ?? [];
+```
+
+### 11.3. Manejo de datos inexistentes o inválidos
+
+La recuperación deberá considerar:
+
+- Claves inexistentes.
+- Valores vacíos.
+- Datos JSON inválidos.
+- Estructuras incompatibles.
+- Errores de almacenamiento.
+- Límites de capacidad del navegador.
+
+Ejemplo de manejo defensivo propuesto:
+
+```javascript
+function obtenerProductos() {
+    try {
+        const datos = localStorage.getItem("productos");
+        const productos = JSON.parse(datos);
+
+        // Comprobar que la estructura recuperada sea un array.
+        return Array.isArray(productos) ? productos : [];
+    } catch (error) {
+        console.error("Error al recuperar productos:", error);
+        return [];
+    }
+}
+```
+
+Los ejemplos anteriores son ilustrativos y no representan necesariamente funciones existentes en el código fuente.
+
+En una implementación definitiva, los errores de recuperación deberán manejarse de forma que no provoquen la sobrescritura accidental de información recuperable.
+
+### 11.4. Claves de almacenamiento
+
+Las claves reales utilizadas por la aplicación deberán consultarse en `storage.js` y en los archivos JavaScript que accedan directamente a `localStorage`.
+
+Antes de modificar una clave deberá evaluarse su impacto sobre la información almacenada anteriormente.
+
+### 11.5. Alcance de almacenamiento
+
+El almacenamiento está asociado al origen web, determinado por el protocolo, dominio y puerto.
+
+Por esta razón:
+
+- Live Server y GitHub Pages utilizan almacenamientos independientes.
+- Navegadores diferentes pueden contener información diferente.
+- Los datos no se sincronizan entre dispositivos.
+- Eliminar los datos del sitio puede ocasionar pérdida de información.
+- El modo de navegación privada puede limitar la persistencia.
+- Las cuentas locales no garantizan aislamiento de inventarios entre usuarios.
+
+### 11.6. Limitaciones
+
+`localStorage` no constituye una base de datos empresarial.
+
+No proporciona por sí mismo:
+
+- Transacciones.
+- Integridad referencial.
+- Consultas relacionales.
+- Autorización segura.
+- Concurrencia controlada.
+- Respaldos centralizados.
+- Sincronización remota.
+- Aislamiento multiempresa.
+
+---
+
+## 12. Funcionamiento de la autenticación
+
+La autenticación actual tiene un propósito demostrativo y educativo.
+
+### 12.1. Registro
+
+```text
+Formulario de registro
+          |
+          v
+Validación de datos
+          |
+          v
+Comprobación de duplicados
+          |
+          v
+Registro local del usuario
+          |
+          v
+Confirmación y navegación
+```
+
+### 12.2. Inicio de sesión
+
+```text
+Formulario de acceso
+          |
+          v
+Validación de credenciales
+          |
+          v
+Consulta de usuarios registrados
+          |
+          v
+¿Credenciales válidas?
+          |
+     +----+----+
+     |         |
+     No        Sí
+     |         |
+   Error    Crear sesión local
+               |
+               v
+            Dashboard
+```
+
+### 12.3. Control de acceso
+
+La aplicación comprueba la existencia de una sesión local antes de permitir el acceso normal al dashboard.
+
+Este mecanismo puede evitar accesos accidentales dentro del flujo de navegación, pero no constituye un control de autorización seguro.
+
+### 12.4. Cierre de sesión
+
+El proceso contempla:
+
+1. Eliminar la información de sesión activa.
+2. Redirigir al usuario hacia la interfaz de acceso.
+3. Comprobar que el dashboard no pueda utilizarse mediante el flujo normal sin una sesión activa.
+
+El cierre de sesión no deberá eliminar innecesariamente los usuarios o productos almacenados.
+
+---
+
+## 13. Funcionamiento del inventario
+
+### 13.1. Registro de productos
 
 ```text
 Formulario
-   ↓
-Validación
-   ↓
-Crear objeto
-   ↓
-Agregar al array
-   ↓
-Guardar
-   ↓
-Actualizar interfaz
+    |
+Validación de datos
+    |
+Comprobación de restricciones
+    |
+Creación del registro
+    |
+Persistencia local
+    |
+Actualización de la interfaz
 ```
 
-## Consultar
+### 13.2. Consulta de productos
 
 ```text
-localStorage
-   ↓
-JSON.parse()
-   ↓
-Array de productos
-   ↓
-Renderizar en HTML
+Almacenamiento local
+         |
+Recuperación de datos
+         |
+Colección de productos
+         |
+Representación en la interfaz
 ```
 
-## Actualizar
-
-```text
-Seleccionar producto
-   ↓
-Cargar datos
-   ↓
-Editar
-   ↓
-Validar
-   ↓
-Actualizar array
-   ↓
-Guardar
-   ↓
-Renderizar
-```
-
-## Eliminar
+### 13.3. Actualización de productos
 
 ```text
 Seleccionar producto
-   ↓
+         |
+Recuperar información
+         |
+Modificar datos
+         |
+Validar cambios
+         |
+Actualizar registro
+         |
+Guardar y actualizar interfaz
+```
+
+### 13.4. Eliminación de productos
+
+```text
+Seleccionar producto
+         |
 Solicitar confirmación
-   ↓
-Eliminar del array
-   ↓
-Guardar
-   ↓
+         |
+Eliminar registro
+         |
+Guardar cambios
+         |
 Actualizar interfaz
 ```
+
+La lógica deberá respetar las restricciones establecidas en los requisitos y reglas de negocio.
+
+En versiones empresariales, las políticas de eliminación podrán sustituirse por desactivación o archivado cuando sea necesario conservar información histórica.
 
 ---
 
-# 22. Validaciones previstas
+## 14. Control de existencias y alertas
 
-## Usuarios
+El control inicial de existencias se realiza mediante el atributo de cantidad del producto.
 
-Se deberán validar:
+### 14.1. Evaluación de stock bajo
+
+La condición de stock bajo se define mediante la siguiente expresión:
+
+```javascript
+producto.cantidad <= producto.stockMinimo
+```
+
+Cuando la cantidad disponible es igual o inferior al stock mínimo, el producto deberá identificarse como producto con existencias bajas.
+
+Ejemplo ilustrativo:
+
+```javascript
+function tieneStockBajo(producto) {
+    return producto.cantidad <= producto.stockMinimo;
+}
+```
+
+### 14.2. Estado derivado
+
+El estado de stock puede calcularse a partir de los datos existentes.
+
+No es necesario almacenar información duplicada cuando pueda obtenerse de forma consistente mediante una operación de cálculo.
+
+### 14.3. Evolución futura
+
+El sistema deberá evolucionar hacia operaciones especializadas de:
+
+- Entradas.
+- Salidas.
+- Ajustes.
+- Transferencias.
+- Reservas.
+- Devoluciones.
+- Consumos.
+- Producción.
+
+Estas operaciones permitirán ampliar la trazabilidad de las existencias y reducir la dependencia de modificaciones directas de cantidades.
+
+---
+
+## 15. Validación de información
+
+La aplicación utiliza validaciones del lado del cliente.
+
+### 15.1. Usuarios
+
+Deberán comprobarse, según los requisitos aplicables:
 
 - Campos obligatorios.
-- Formato de correo.
-- Usuario duplicado.
-- Contraseña.
-- Confirmación de contraseña.
+- Formato del correo electrónico.
+- Unicidad del correo.
+- Unicidad del nombre de usuario.
+- Coincidencia de contraseñas.
+- Credenciales de acceso.
 
-## Productos
+### 15.2. Productos
 
-Se deberán validar:
+Deberán comprobarse:
 
-- Código obligatorio.
-- Código único.
+- Código obligatorio y único.
 - Nombre obligatorio.
-- Categoría.
-- Precio válido.
-- Cantidad válida.
-- Stock mínimo válido.
-- Valores numéricos no negativos.
+- Datos de categoría.
+- Validez de los valores monetarios.
+- Cantidad disponible.
+- Stock mínimo.
+- Restricciones de valores numéricos.
+
+Las restricciones definitivas deberán consultarse en los requisitos y reglas de negocio.
+
+### 15.3. Validación futura
+
+Cuando exista un backend, las validaciones del frontend deberán complementarse con validaciones del lado del servidor.
+
+El servidor no deberá confiar únicamente en los datos previamente validados por el navegador.
 
 ---
 
-# 23. Manipulación del DOM
+## 16. Manipulación del DOM y eventos
 
-JavaScript interactuará con la interfaz utilizando el DOM.
+JavaScript permite actualizar la interfaz mediante el DOM.
 
-Ejemplos de operaciones previstas:
+Entre las operaciones utilizadas o previstas se encuentran:
 
-- Obtener formularios.
-- Leer valores de inputs.
+- Obtener referencias de elementos.
+- Leer formularios.
 - Escuchar eventos.
 - Crear elementos.
 - Actualizar tablas.
 - Mostrar mensajes.
-- Cambiar clases CSS.
-- Mostrar indicadores de stock.
+- Modificar clases CSS.
+- Actualizar indicadores.
+- Gestionar formularios y modales.
+- Controlar acciones de navegación.
 
-Se deberá evitar mezclar lógica innecesaria directamente dentro del HTML.
+Ejemplo ilustrativo:
 
----
+```javascript
+formulario.addEventListener("submit", function (event) {
+    // Evitar el envío tradicional del formulario.
+    event.preventDefault();
 
-# 24. Manejo de eventos
-
-Las principales interacciones se realizarán mediante eventos.
-
-Ejemplo:
-
-```js
-form.addEventListener("submit", function (event) {
-  event.preventDefault();
+    // Ejecutar la lógica correspondiente.
 });
 ```
 
-Otros eventos podrán utilizarse para:
+Las responsabilidades deberán distribuirse entre funciones comprensibles.
 
-- Buscar productos.
-- Editar.
-- Eliminar.
-- Cerrar sesión.
-- Mostrar contraseña.
+Se evitará introducir lógica extensa directamente dentro de las etiquetas HTML.
+
+Cuando se representen datos proporcionados por usuarios, deberá evitarse su inserción directa como HTML sin el tratamiento adecuado.
 
 ---
 
-# 25. Convenciones de nombres
+## 17. Convenciones de desarrollo
 
-Se recomienda utilizar nombres descriptivos.
+El proyecto mantiene inicialmente las siguientes convenciones:
 
-Correcto:
+| Área | Convención |
+|---|---|
+| HTML | Etiquetas semánticas. |
+| CSS | Metodología BEM. |
+| JavaScript | Nombres descriptivos y camelCase. |
+| Funciones | Preferencia por funciones tradicionales cuando sean adecuadas. |
+| Comentarios | Explicaciones útiles de decisiones y bloques relevantes. |
+| Archivos y directorios | Nombres claros y consistentes. |
+| Commits | Español y verbos en modo imperativo. |
 
-```js
-guardarProductos()
-buscarProducto()
-validarCredenciales()
-obtenerUsuarios()
+Ejemplos JavaScript:
+
+```javascript
+const stockMinimo = 5;
+
+function obtenerProductos() {
+    // Recuperar los productos almacenados.
+}
+
+function mostrarProductos() {
+    // Actualizar el catálogo de productos.
+}
 ```
 
-Evitar:
+Las convenciones deberán facilitar la lectura, comprensión y mantenimiento del código.
 
-```js
-hacer()
-dato1()
-funcionX()
-x()
-```
-
-Para variables y funciones JavaScript se utilizará preferiblemente `camelCase`.
-
-Ejemplo:
-
-```js
-stockMinimo
-fechaCreacion
-guardarProducto
-```
+La especificación completa de estándares de desarrollo, nomenclatura, documentación, colaboración y revisión de código se establecerá en un documento independiente.
 
 ---
 
-# 26. Separación de responsabilidades
+## 18. Configuración del entorno de desarrollo
 
-La lógica deberá mantenerse organizada.
+### 18.1. Requisitos previos
 
-```text
-login.js
-    ↓
-autenticación
+- Git.
+- Visual Studio Code u otro editor compatible.
+- Navegador web moderno.
+- Servidor de desarrollo local.
+- Acceso al repositorio.
 
-productos.js
-    ↓
-inventario
+Node.js podrá utilizarse para las comprobaciones técnicas de JavaScript y procesos de automatización.
 
-storage.js
-    ↓
-persistencia
+### 18.2. Clonar mediante HTTPS
+
+```bash
+git clone https://github.com/carlossaenzz/Gestor-de-Inventarios.git
 ```
 
-Una función debería tener una responsabilidad clara.
+### 18.3. Clonar mediante SSH
 
----
+```bash
+git clone git@github.com:carlossaenzz/Gestor-de-Inventarios.git
+```
 
-# 27. Control de versiones
+El acceso mediante SSH requiere disponer de una clave previamente configurada en GitHub.
 
-El proyecto utiliza Git.
+### 18.4. Acceder al proyecto
 
-## Flujo básico
+```bash
+cd Gestor-de-Inventarios
+```
+
+### 18.5. Abrir en Visual Studio Code
+
+```bash
+code .
+```
+
+El comando requiere que Visual Studio Code esté disponible desde la terminal.
+
+### 18.6. Comprobar el repositorio
 
 ```bash
 git status
-git add <archivo>
-git commit -m "tipo: descripcion"
-git push
+git remote -v
+git branch --show-current
 ```
+
+Estos comandos permiten identificar el estado de trabajo, el repositorio remoto y la rama activa.
 
 ---
 
-# 28. Convención de commits
+## 19. Ejecución local
 
-Los mensajes de commit del proyecto se escribirán en **español**, utilizando verbos en **modo imperativo** y describiendo de forma clara la acción principal realizada.
+### 19.1. Live Server
 
-El mensaje debe representar una unidad lógica de trabajo y evitar descripciones demasiado generales.
+Procedimiento recomendado:
 
-## Estructura recomendada
+1. Abrir el proyecto en Visual Studio Code.
+2. Comprobar que Live Server esté disponible.
+3. Abrir `index.html`.
+4. Ejecutar la opción Open with Live Server.
+5. Acceder a la dirección generada.
+6. Comprobar la navegación y las funcionalidades.
 
-```text
-Verbo + acción realizada
-```
-
-Ejemplos:
-
-```text
-Agrega validación de usuarios duplicados
-Corrige cierre de sesión
-Actualiza documentación de pruebas
-Precisa requisitos funcionales de la versión 1.0
-Reorganiza estructura de documentación
-```
-
-## Verbos utilizados
-
-### `Agrega`
-
-Se utiliza cuando se incorpora contenido, funcionalidad o archivos nuevos.
-
-Ejemplos:
+Dirección de ejemplo:
 
 ```text
-Agrega formulario de registro
-Agrega validación de correo duplicado
-Agrega casos de prueba de autenticación
+http://127.0.0.1:5500/
 ```
 
-### `Corrige`
+El puerto podrá variar según la configuración.
 
-Se utiliza cuando se soluciona un error o comportamiento incorrecto.
+### 19.2. Servidor local alternativo
 
-Ejemplos:
+Si Python está instalado, podrá utilizarse:
+
+```bash
+python3 -m http.server 8000
+```
+
+Dirección de acceso:
 
 ```text
-Corrige validación de credenciales
-Corrige redirección al dashboard
-Corrige iconos del formulario de login
+http://localhost:8000/
 ```
 
-### `Actualiza`
+El comando deberá ejecutarse desde la raíz del proyecto.
 
-Se utiliza cuando información o contenido existente se lleva a un estado más reciente.
+### 19.3. Consideraciones
 
-Ejemplos:
+Se recomienda utilizar un servidor local en lugar de depender exclusivamente de la apertura directa de archivos mediante el protocolo `file://`.
 
-```text
-Actualiza manual de usuario
-Actualiza documentación de pruebas
-Actualiza estado del proyecto
-```
+Esto permite trabajar en condiciones más cercanas a las de una aplicación web publicada.
 
-### `Precisa`
+No es necesario ejecutar `npm install` para utilizar la versión actual del frontend.
 
-Se utiliza cuando se mejora la claridad, exactitud o nivel de detalle de información ya existente.
+---
 
-Ejemplos:
+## 20. Control de versiones
 
-```text
-Precisa requisitos funcionales de la versión 1.0
-Precisa casos de uso
-Precisa la visión y alcance del proyecto
-```
+El proyecto utiliza Git para mantener el historial de cambios y GitHub como repositorio remoto.
 
-### `Reorganiza`
-
-Se utiliza cuando se modifica la estructura, ubicación u orden de archivos o contenido sin cambiar necesariamente su propósito.
-
-Ejemplos:
-
-```text
-Reorganiza estructura de documentación
-Reorganiza archivos del módulo de autenticación
-```
-
-## Reglas generales
-
-* Escribir el mensaje en español.
-* Utilizar modo imperativo.
-* Describir la acción principal realizada.
-* Evitar mensajes demasiado generales como `cambios`, `actualización` o `varias cosas`.
-* Agrupar en un mismo commit cambios que formen parte de una misma unidad lógica de trabajo.
-* Evitar crear un commit por cada línea o modificación pequeña.
-* Revisar los cambios con `git status` y `git diff` antes de crear el commit.
-
-## Ejemplo de flujo
+### 20.1. Comprobaciones habituales
 
 ```bash
 git status
 git diff
-git add .
-git commit -m "Actualiza manuales al estado actual del proyecto"
-git push
+git log --oneline
+git remote -v
 ```
 
+### 20.2. Convención de commits
+
+Los mensajes deberán escribirse en español, utilizando verbos en modo imperativo.
+
+Ejemplos:
+
+```text
+Agrega validación de productos duplicados
+Corrige cierre de sesión
+Actualiza documentación técnica
+Reorganiza archivos de autenticación
+Precisa requisitos de inventario
+```
+
+Los cambios deberán agruparse en unidades lógicas de trabajo.
+
+Las normas completas de ramas, integración, revisión de código y colaboración deberán definirse en los documentos correspondientes.
+
+### 20.3. Versionado semántico
+
+El proyecto utiliza la estructura:
+
+```text
+MAJOR.MINOR.PATCH
+```
+
+| Componente | Propósito |
+|---|---|
+| MAJOR | Cambios incompatibles con el contrato público definido. |
+| MINOR | Incorporación de funcionalidades compatibles. |
+| PATCH | Correcciones compatibles. |
+
+La versión funcional de referencia es `v1.0.0`.
+
+La incorporación de un backend, una base de datos o un nuevo módulo no implica automáticamente un incremento MAJOR.
+
+La versión correspondiente deberá determinarse según el alcance y compatibilidad de los cambios.
 
 ---
 
-# 30. Ejecución local
+## 21. Integración y despliegue continuo
 
-## Opción recomendada durante el desarrollo
+El proyecto utiliza GitHub Actions para automatizar procesos técnicos.
 
-1. Abrir el proyecto en Visual Studio Code.
-2. Abrir `index.html`.
-3. Ejecutar mediante Live Server.
-4. Utilizar el navegador para realizar las pruebas.
+### 21.1. Archivos de configuración
 
-También podrá abrirse directamente el HTML cuando la funcionalidad utilizada no dependa de características de servidor local.
+| Workflow | Responsabilidad |
+|---|---|
+| [`ci.yml`](../../.github/workflows/ci.yml) | Validación automatizada de sintaxis JavaScript. |
+| [`cd.yml`](../../.github/workflows/cd.yml) | Publicación mediante GitHub Pages. |
+
+### 21.2. Integración continua — CI
+
+La integración continua permite ejecutar comprobaciones automatizadas sobre el código fuente.
+
+La configuración actual utiliza Node.js 24 como entorno para verificar la sintaxis JavaScript.
+
+Una comprobación equivalente puede realizarse localmente mediante:
+
+```bash
+node --check js/login.js
+```
+
+La opción `--check` analiza la sintaxis sin ejecutar el archivo.
+
+Para comprobar los archivos JavaScript actuales desde una terminal compatible con Bash:
+
+```bash
+for archivo in js/*.js; do
+    node --check "$archivo" || exit 1
+done
+```
+
+Una validación satisfactoria de sintaxis no garantiza que las funcionalidades sean correctas.
+
+Actualmente deberán complementarse estas comprobaciones con pruebas funcionales manuales.
+
+### 21.3. Despliegue continuo — CD
+
+GitHub Pages permite publicar la aplicación estática.
+
+El proceso de despliegue se encuentra definido en `cd.yml`.
+
+La aplicación publicada puede consultarse en:
+
+[Gestor de Inventarios](https://carlossaenzz.github.io/Gestor-de-Inventarios/)
+
+### 21.4. Representación de los procesos
+
+```text
+Cambios en el repositorio
+            |
+            +------------------------+
+            |                        |
+            v                        v
+   Integración continua      Despliegue continuo
+            |                        |
+            v                        v
+ Validación de sintaxis        GitHub Pages
+```
+
+Los eventos de activación, permisos, pasos y dependencias entre workflows deberán comprobarse directamente en los archivos YAML.
+
+No deberá asumirse que un fallo en CI impide automáticamente el despliegue si dicha dependencia no se encuentra configurada.
+
+### 21.5. Consulta de resultados
+
+Desde GitHub:
+
+1. Acceder al repositorio.
+2. Seleccionar la sección Actions.
+3. Identificar el workflow correspondiente.
+4. Consultar la ejecución.
+5. Revisar los pasos y registros.
+6. Identificar posibles errores.
+
+### 21.6. Evolución prevista
+
+La automatización podrá ampliarse mediante:
+
+- Análisis estático.
+- Linting.
+- Pruebas unitarias.
+- Pruebas de integración.
+- Pruebas end-to-end.
+- Evaluaciones de seguridad.
+- Comprobaciones de accesibilidad.
+- Construcción de artefactos.
+- Validaciones previas al despliegue.
+- Gestión de entornos.
+
+La incorporación de herramientas deberá responder a necesidades concretas del producto.
 
 ---
 
-# 31. Herramientas del navegador
+## 22. Herramientas de depuración
 
-Las Developer Tools serán utilizadas para:
+Las herramientas de desarrollo del navegador permiten inspeccionar y evaluar el comportamiento de la aplicación.
 
-- Revisar errores JavaScript.
-- Inspeccionar HTML.
-- Revisar estilos CSS.
-- Consultar localStorage.
-- Depurar funciones.
-- Analizar valores de variables.
+### 22.1. Acceso
 
-En navegadores basados en Chromium:
+En navegadores compatibles:
 
 ```text
 F12
 ```
 
-o:
+También puede utilizarse:
 
 ```text
 Ctrl + Shift + I
 ```
 
----
+### 22.2. Paneles principales
 
-# 32. Revisión de localStorage
+| Panel | Utilidad |
+|---|---|
+| Elements | Inspeccionar HTML, clases y estilos. |
+| Console | Consultar errores, mensajes y valores. |
+| Sources | Revisar código y utilizar breakpoints. |
+| Network | Comprobar solicitudes y carga de archivos. |
+| Application | Consultar almacenamiento y recursos del sitio. |
+| Performance | Analizar comportamiento y rendimiento. |
 
-Desde las herramientas del navegador podrá verificarse la información almacenada.
+### 22.3. Inspección de localStorage
 
-Ruta aproximada:
+Ruta habitual en navegadores basados en Chromium:
 
 ```text
 Developer Tools
-→ Application
-→ Storage
-→ Local Storage
+└── Application
+    └── Storage
+        └── Local Storage
 ```
 
-Deberán poder identificarse las claves del proyecto.
+Deberá seleccionarse el origen correspondiente a la aplicación.
+
+### 22.4. Depuración de JavaScript
+
+Se podrán utilizar:
+
+- `console.log()`.
+- `console.error()`.
+- Breakpoints.
+- Inspección de variables.
+- Seguimiento de ejecución.
+- Revisión de eventos.
+- Inspección del DOM.
+
+Los mensajes temporales de depuración deberán revisarse antes de integrar cambios definitivos.
+
+No deberán exponerse contraseñas, credenciales o información sensible en la consola.
 
 ---
 
-# 33. Pruebas
+## 23. Pruebas de software
 
-Las pruebas están documentadas en:
+La estrategia actual contempla principalmente pruebas funcionales manuales.
 
-```text
-docs/07-pruebas/
-```
+Las especificaciones y procedimientos se encuentran disponibles en:
 
-El proyecto utilizará inicialmente pruebas manuales funcionales.
+- [Plan de pruebas](../07-pruebas/plan-pruebas.md).
+- [Casos de prueba](../07-pruebas/casos-prueba.md).
+- [Matriz de trazabilidad](../02-requisitos/matriz-trazabilidad.md).
 
-Cada funcionalidad deberá comprobarse contra sus requisitos y criterios de aceptación.
+### 23.1. Verificación de cambios
 
----
+Antes de considerar finalizada una modificación deberá comprobarse:
 
-# 34. Estados de prueba
+- Funcionamiento esperado.
+- Validaciones.
+- Persistencia, cuando corresponda.
+- Ausencia de errores relevantes en consola.
+- Navegación.
+- Impacto sobre otras funcionalidades.
+- Casos de prueba relacionados.
 
-Los estados utilizados serán:
+### 23.2. Automatización futura
 
-- Pendiente.
-- Aprobado.
-- Fallido.
-- Bloqueado.
+Podrán evaluarse herramientas para pruebas unitarias, integración, API REST y flujos completos de usuario.
 
-Los resultados no deberán marcarse como aprobados hasta haber ejecutado realmente la prueba correspondiente.
+La selección dependerá de la arquitectura y las tecnologías aprobadas.
 
----
-
-# 35. Registro de errores
-
-Cuando se encuentre un error deberá documentarse:
-
-- Identificador.
-- Funcionalidad.
-- Descripción.
-- Pasos para reproducir.
-- Resultado esperado.
-- Resultado obtenido.
-- Evidencia.
-- Estado.
+Los resultados deberán corresponder a ejecuciones reales y no únicamente a la existencia de especificaciones.
 
 ---
 
-# 36. Seguridad de la versión 1.0
+## 24. Seguridad y limitaciones
 
-La versión inicial tendrá limitaciones importantes.
+La versión actual se encuentra orientada al aprendizaje y demostración funcional.
 
-No deberá considerarse adecuada para gestionar credenciales o información empresarial sensible en producción.
+No deberá utilizarse para almacenar credenciales reales ni información empresarial sensible.
 
-Entre sus limitaciones:
+### 24.1. Limitaciones de autenticación
 
-- Los datos se almacenan localmente.
-- localStorage puede inspeccionarse desde el navegador.
-- No existe servidor.
-- No existe autenticación segura.
-- No existe autorización real por roles.
-- No existe cifrado empresarial.
-- Los datos pueden perderse si el usuario elimina el almacenamiento del navegador.
+- Las credenciales se gestionan localmente.
+- La sesión puede inspeccionarse o modificarse desde el navegador.
+- No existe autenticación del lado del servidor.
+- No existe autorización empresarial efectiva.
+- No existe aislamiento seguro entre organizaciones.
+- No existe recuperación segura de contraseñas.
 
----
+### 24.2. Limitaciones de persistencia
 
-# 37. Contraseñas
+- No existe una base de datos centralizada.
+- No existe sincronización entre dispositivos.
+- No existen respaldos centralizados.
+- La información puede perderse al eliminar el almacenamiento.
+- Los datos pueden modificarse mediante herramientas del navegador.
 
-Durante la versión educativa no deberán utilizarse contraseñas personales o reales.
+### 24.3. Protección del repositorio
 
-La implementación futura con backend deberá utilizar mecanismos seguros de almacenamiento de contraseñas y nunca guardar contraseñas directamente como texto plano.
-
----
-
-# 38. Sesiones
-
-La sesión de la versión 1.0 será únicamente una representación local.
-
-Servirá para aprender:
-
-- Autenticación.
-- Condicionales.
-- Persistencia.
-- Navegación protegida.
-
-No deberá considerarse equivalente a una sesión segura de servidor.
-
----
-
-# 39. Compatibilidad
-
-La aplicación estará orientada inicialmente a navegadores modernos.
-
-Se deberá procurar utilizar:
-
-- HTML estándar.
-- CSS compatible.
-- JavaScript moderno ampliamente soportado.
-
-Las pruebas iniciales se realizarán principalmente en el navegador utilizado durante el desarrollo.
-
----
-
-# 40. Diseño adaptable
-
-La aplicación estará orientada inicialmente a escritorio.
-
-Sin embargo, deberá mantenerse una estructura que pueda adaptarse progresivamente a:
-
-- Tablets.
-- Pantallas pequeñas.
-- Dispositivos móviles.
-
-Los prototipos visuales no se consideran definitivos hasta ser seleccionados para implementación.
-
----
-
-# 41. Documentación del proyecto
-
-La documentación está organizada de la siguiente manera:
-
-```text
-docs/
-├── 00-documentacion-original/
-├── 01-vision-alcance/
-├── 02-requisitos/
-├── 03-casos-de-uso/
-├── 04-historias-de-usuario/
-├── 05-diseno/
-├── 06-modelo-datos/
-├── 07-pruebas/
-└── 08-manuales/
-```
-
-Cada documento deberá actualizarse cuando cambie una decisión importante relacionada con su contenido.
-
----
-
-# 42. Trazabilidad
-
-El proyecto busca mantener relación entre:
-
-```text
-Necesidad
-   ↓
-Requisito
-   ↓
-Caso de uso
-   ↓
-Historia de usuario
-   ↓
-Diseño
-   ↓
-Código
-   ↓
-Prueba
-```
-
-Esta relación permite comprender por qué existe cada funcionalidad.
-
----
-
-# 43. Documentación original
-
-Los documentos realizados previamente durante el proceso de formación se conservan como referencia dentro de:
-
-```text
-docs/00-documentacion-original/
-```
-
-Estos documentos representan antecedentes del proyecto y no necesariamente la especificación vigente.
-
-La documentación actual dentro de las demás carpetas representa la evolución personal del sistema.
-
----
-
-# 44. Diagrama del modelo de datos
-
-El modelo lógico de datos se encuentra dentro de:
-
-```text
-docs/06-modelo-datos/diagramas/
-```
-
-Se recomienda conservar:
-
-```text
-modelo-datos-v1.drawio
-modelo-datos-v1.png
-```
-
-El archivo `.drawio` constituye la fuente editable y el archivo `.png` permite visualizarlo fácilmente desde la documentación.
-
----
-
-# 45. Instalación del proyecto
-
-Mientras la versión 1.0 permanezca como aplicación frontend, no será necesario un proceso de instalación complejo.
-
-Procedimiento general:
-
-```bash
-git clone git@github.com:carlossaenzz/CRUD-Inventario.git
-cd CRUD-Inventario
-code .
-```
-
-Después podrá ejecutarse `index.html` mediante Live Server.
-
----
-
-# 46. Dependencias
-
-La versión 1.0 evitará inicialmente dependencias complejas.
-
-Las tecnologías principales serán nativas del navegador.
-
-Si se utilizan bibliotecas externas visuales, deberán documentarse en:
-
-- README principal.
-- Este manual técnico.
-- Código correspondiente.
-
----
-
-# 47. Respaldo
-
-GitHub funcionará como respaldo remoto del código y documentación.
-
-Los cambios importantes deberán enviarse mediante:
-
-```bash
-git push
-```
-
-No se deben almacenar dentro del repositorio:
+No deberán incorporarse:
 
 - Contraseñas.
-- Tokens.
+- Tokens de acceso.
 - Claves privadas SSH.
-- Credenciales.
-- Información sensible.
+- Secretos de configuración.
+- Credenciales de bases de datos.
+- Información empresarial confidencial.
+- Datos personales innecesarios.
+
+### 24.4. Seguridad futura
+
+La evolución del producto deberá contemplar:
+
+- Autenticación del lado del servidor.
+- Hash seguro de contraseñas.
+- Autorización por roles y permisos.
+- Validaciones del servidor.
+- Gestión segura de sesiones.
+- Protección de secretos.
+- Comunicación mediante HTTPS.
+- Aislamiento de información empresarial.
+- Auditoría.
+- Respaldos y recuperación.
+- Evaluaciones de seguridad.
+
+La arquitectura y los controles correspondientes deberán definirse antes de utilizar el producto en entornos empresariales reales.
 
 ---
 
-# 48. Mantenimiento
+## 25. Compatibilidad y accesibilidad
 
-Cuando se modifique una funcionalidad deberá revisarse:
+La aplicación está orientada inicialmente a navegadores modernos.
 
-1. Código afectado.
-2. Requisito relacionado.
-3. Caso de uso.
-4. Historia de usuario.
-5. Pruebas.
-6. Manual de usuario.
-7. Manual técnico.
+Las evaluaciones deberán considerar:
 
-No todos los cambios requerirán modificar todos los documentos, pero deberá evaluarse su impacto.
+- Compatibilidad de HTML.
+- Compatibilidad de CSS.
+- Compatibilidad de JavaScript.
+- Diferentes dimensiones de pantalla.
+- Navegación mediante teclado.
+- Contraste visual.
+- Etiquetas de formularios.
+- Estados de interacción.
+- Semántica de los componentes.
+- Mensajes de validación.
+
+La compatibilidad y accesibilidad deberán comprobarse mediante pruebas.
+
+No deberá declararse compatibilidad universal ni cumplimiento de estándares de accesibilidad sin una evaluación correspondiente.
 
 ---
 
-# 49. Procedimiento general para agregar una funcionalidad
+## 26. Solución de problemas técnicos
 
-```text
-Identificar necesidad
-       ↓
-Crear o modificar requisito
-       ↓
-Actualizar caso de uso
-       ↓
-Actualizar historia
-       ↓
-Diseñar interfaz
-       ↓
-Actualizar modelo de datos si aplica
-       ↓
-Implementar código
-       ↓
-Probar
-       ↓
-Documentar
-       ↓
-Commit
-       ↓
-Push
+### 26.1. JavaScript no se ejecuta
+
+Comprobar:
+
+- Ruta del archivo JavaScript.
+- Etiqueta `script`.
+- Orden de carga.
+- Existencia del archivo.
+- Errores de sintaxis.
+- Consola del navegador.
+
+### 26.2. Error 404 al cargar archivos
+
+Comprobar:
+
+- Ubicación real del archivo.
+- Rutas relativas.
+- Mayúsculas y minúsculas.
+- Directorio de ejecución.
+- Estructura publicada.
+
+Desde `index.html`, una ruta hacia una hoja de estilos podrá utilizar:
+
+```html
+<link rel="stylesheet" href="./css/landing.css">
 ```
 
----
+Desde `pages/login.html`, una ruta hacia JavaScript podrá utilizar:
 
-# 50. Solución de problemas técnicos
+```html
+<script src="../js/login.js"></script>
+```
 
-## JavaScript no se ejecuta
+La ruta deberá corresponder con la ubicación real del documento HTML.
 
-Revisar:
+### 26.3. Error MIME al cargar JavaScript
 
-- Ruta del archivo `.js`.
-- Etiqueta `<script>`.
-- Consola del navegador.
-- Errores de sintaxis.
+Comprobar si el navegador está recibiendo un documento HTML en lugar del archivo JavaScript solicitado.
 
----
+Una causa frecuente es una ruta incorrecta que devuelve una página de error.
 
-## CSS no aparece
+Deberá inspeccionarse la solicitud desde el panel Network.
 
-Revisar:
+### 26.4. CSS no se aplica
 
-- Ruta del archivo CSS.
-- Etiqueta `<link>`.
+Comprobar:
+
+- Ruta de la hoja de estilos.
+- Etiqueta `link`.
 - Nombre del archivo.
+- Nombre de las clases.
+- Especificidad CSS.
+- Orden de las reglas.
 - Caché del navegador.
 
----
+### 26.5. Los datos no se guardan
 
-## localStorage no guarda
+Comprobar:
 
-Revisar:
+- Clave de almacenamiento.
+- Uso de `JSON.stringify()`.
+- Valores recibidos.
+- Origen web seleccionado.
+- Consola del navegador.
+- Disponibilidad de localStorage.
+- Límites de almacenamiento.
 
-- Nombre de la clave.
-- Uso de `JSON.stringify`.
-- Consola.
-- Tipo de dato recibido.
-- Developer Tools.
+### 26.6. JSON.parse genera un error
 
----
+Comprobar que el valor almacenado contenga JSON válido.
 
-## JSON.parse genera error
+Los datos inexistentes y los datos inválidos deberán manejarse de manera diferenciada cuando sea necesario evitar pérdida de información.
 
-Comprobar que exista información antes de convertirla.
+### 26.7. No se puede iniciar sesión
 
-Ejemplo conceptual:
+Comprobar:
 
-```js
-const datosGuardados = localStorage.getItem("clave");
+- Existencia del usuario registrado.
+- Datos ingresados.
+- Clave de almacenamiento de usuarios.
+- Origen web.
+- Lógica de validación.
+- Creación de sesión.
+- Rutas de redirección.
 
-if (datosGuardados) {
-  const datos = JSON.parse(datosGuardados);
-}
-```
+### 26.8. El dashboard redirige al login
 
----
+Comprobar:
 
-## Git no detecta archivos
+- Existencia de la sesión.
+- Estructura de la sesión.
+- Clave utilizada.
+- Condición de control de acceso.
+- Origen web.
+- Orden de carga de los archivos.
+
+### 26.9. Los iconos no aparecen
+
+Comprobar:
+
+- Referencia a Boxicons.
+- Disponibilidad de la dependencia externa.
+- Conexión a internet.
+- Nombre de las clases.
+- Versión de la biblioteca.
+
+### 26.10. La aplicación funciona localmente, pero no en GitHub Pages
+
+Comprobar:
+
+- Rutas relativas.
+- Diferencias entre mayúsculas y minúsculas.
+- Archivos incorporados al repositorio.
+- Rama o artefacto publicado.
+- Estado del workflow de despliegue.
+- Caché.
+- Diferencias de almacenamiento entre orígenes.
+
+### 26.11. Git no muestra un archivo nuevo
 
 Ejecutar:
 
@@ -1393,147 +1408,498 @@ Ejecutar:
 git status
 ```
 
-Después agregar los archivos correspondientes mediante:
+Comprobar:
+
+- Ubicación del archivo.
+- Guardado de los cambios.
+- Reglas de `.gitignore`.
+- Directorio de trabajo.
+
+Para comprobar una posible exclusión:
 
 ```bash
-git add <archivo>
+git check-ignore -v ruta-del-archivo
 ```
 
----
+### 26.12. Problemas de autenticación con GitHub
 
-## GitHub solicita credenciales HTTPS
-
-El repositorio está configurado para utilizar SSH.
-
-Comprobar:
+Consultar la configuración remota:
 
 ```bash
 git remote -v
 ```
 
-Debe utilizar una dirección similar a:
+Para comprobar una conexión SSH:
 
-```text
-git@github.com:carlossaenzz/CRUD-Inventario.git
+```bash
+ssh -T git@github.com
 ```
 
----
+No deberán compartirse ni incorporarse claves privadas al repositorio.
 
-# 51. Limitaciones actuales
+### 26.13. Error en GitHub Actions
 
-La versión inicial presenta las siguientes limitaciones técnicas:
+Comprobar:
 
-- Persistencia únicamente local.
-- No existe servidor.
-- No existe base de datos remota.
-- No hay sincronización.
-- No existe multiusuario real.
-- No existe multiempresa.
-- No existe recuperación segura de contraseña.
-- No existen reportes avanzados.
-- No existe gestión completa de roles.
-- No existe historial de movimientos de inventario.
-
-Estas limitaciones son conocidas y forman parte del alcance definido.
-
----
-
-# 52. Evolución futura
-
-Una posible evolución del sistema será:
-
-## Versión 1.0
-
-- HTML.
-- CSS.
-- JavaScript.
-- localStorage.
-- Registro local.
-- Login local.
-- CRUD de productos.
-- Búsqueda.
-- Categorías básicas.
-- Alertas de stock.
-
-## Versión 2.0
-
-- Backend.
-- API.
-- Base de datos.
-- Persistencia centralizada.
-
-## Versión 3.0
-
-- Autenticación real.
-- Roles.
+- Workflow correspondiente.
+- Evento que inició la ejecución.
+- Paso que produjo el error.
+- Registros de ejecución.
+- Configuración YAML.
 - Permisos.
-- Gestión segura de usuarios.
-
-## Versión 4.0
-
-- Entradas de inventario.
-- Salidas.
-- Historial de movimientos.
-- Auditoría básica.
-
-## Versión 5.0
-
-Posibles módulos:
-
-- Proveedores.
-- Compras.
-- Reportes.
-- Estadísticas.
-- Sistema multiempresa.
-
-El roadmap podrá modificarse según las necesidades y conocimientos adquiridos.
+- Dependencias.
+- Versión del entorno de ejecución.
 
 ---
 
-# 53. Estado actual del proyecto
+## 27. Mantenimiento del sistema
 
-El proyecto se encuentra actualmente en fase de definición, documentación y preparación para la implementación de la versión 1.0.
+El mantenimiento deberá considerar tanto el código fuente como las especificaciones relacionadas.
 
-Se encuentran definidos:
+### 27.1. Mantenimiento correctivo
 
-- Visión y alcance.
+Resolución de errores identificados en el funcionamiento de la aplicación.
+
+### 27.2. Mantenimiento adaptativo
+
+Modificaciones necesarias para responder a cambios tecnológicos, dependencias o condiciones del entorno.
+
+### 27.3. Mantenimiento perfectivo
+
+Mejoras de usabilidad, rendimiento, organización y capacidades existentes.
+
+### 27.4. Mantenimiento preventivo
+
+Cambios destinados a reducir problemas futuros, mejorar la mantenibilidad o disminuir riesgos técnicos.
+
+### 27.5. Análisis de impacto
+
+Antes de realizar una modificación relevante deberán identificarse:
+
+- Archivos afectados.
+- Requisitos relacionados.
+- Reglas de negocio aplicables.
+- Dependencias.
+- Estructuras de datos.
+- Pruebas necesarias.
+- Documentación que requiera actualización.
+
+La matriz de trazabilidad facilitará este análisis.
+
+No será necesario modificar todos los documentos cuando un cambio solo afecte una parte del sistema.
+
+---
+
+## 28. Incorporación de nuevas funcionalidades
+
+El desarrollo de nuevas funcionalidades deberá considerar un proceso de elaboración progresiva.
+
+```text
+Identificar necesidad
+         |
+Refinar especificaciones
+         |
+Diseñar la solución
+         |
+Planificar el trabajo
+         |
+Implementar
+         |
+Verificar
+         |
+Revisar y documentar
+         |
+Integrar
+```
+
+Este proceso podrá desarrollarse de manera iterativa.
+
+### 28.1. Refinamiento funcional
+
+Cuando se seleccione una nueva funcionalidad deberán consultarse:
+
 - Requisitos.
+- Reglas de negocio.
 - Casos de uso.
 - Historias de usuario.
-- Diseño conceptual.
+- Criterios de aceptación.
+- Casos de prueba.
+
+Las fichas preliminares deberán ampliarse según las necesidades del desarrollo.
+
+### 28.2. Diseño frontend
+
+Para cada nuevo módulo podrán definirse:
+
+- Arquitectura de información.
+- Menús y submenús.
+- Jerarquía de navegación.
+- Pantallas y vistas.
+- Flujos de usuario.
+- Componentes.
+- Formularios.
+- Tablas.
+- Modales.
+- Estados visuales.
+- Wireframes.
+- Mockups.
+- Prototipos.
+
+Estas decisiones deberán desarrollarse conforme se conozcan las necesidades específicas de cada módulo.
+
+No será obligatorio definir anticipadamente todas las pantallas del producto empresarial.
+
+### 28.3. Diseño técnico
+
+Según la funcionalidad, deberán evaluarse:
+
+- Componentes afectados.
+- Responsabilidades.
+- Dependencias.
 - Modelo de datos.
-- Plan inicial de pruebas.
-- Estructura de manuales.
+- Validaciones.
+- Lógica de negocio.
+- Servicios.
+- Contratos de API.
+- Seguridad.
+- Rendimiento.
+- Pruebas.
 
-La implementación funcional deberá desarrollarse progresivamente y las secciones de este manual deberán actualizarse cuando las decisiones planificadas se conviertan en comportamiento real del sistema.
-
----
-
-# 54. Regla de actualización del manual
-
-Este documento es un **documento vivo**.
-
-Deberá actualizarse cuando ocurran cambios relevantes como:
-
-- Nueva tecnología.
-- Nueva carpeta.
-- Nuevo archivo importante.
-- Cambio del modelo de datos.
-- Cambio de arquitectura.
-- Nueva funcionalidad.
-- Nueva dependencia.
-- Cambio del procedimiento de ejecución.
-- Incorporación de backend.
-- Incorporación de base de datos.
-
-La documentación técnica debe reflejar el funcionamiento real del proyecto y no únicamente su diseño inicial.
+Las decisiones deberán corresponder a la arquitectura existente o aprobada.
 
 ---
 
-## Conclusión
+## 29. Evolución tecnológica
 
-El manual técnico establece una guía inicial para construir, comprender y mantener el proyecto CRUD Inventario.
+El producto evolucionará progresivamente desde una aplicación frontend hacia una plataforma de gestión empresarial.
 
-La arquitectura de la versión 1.0 se ha mantenido deliberadamente sencilla para permitir comprender primero los fundamentos de HTML, CSS, JavaScript, objetos, arrays, DOM, eventos, JSON, localStorage, Git y GitHub.
+### 29.1. Horizonte inicial
 
-Conforme el sistema evolucione, este documento deberá acompañar dicha evolución y registrar las decisiones técnicas relevantes del proyecto.
+Consolidación del frontend:
+
+- Funcionalidades pendientes.
+- Mejoras visuales.
+- Accesibilidad.
+- Navegación.
+- Reutilización de componentes.
+- Refactorización.
+- Pruebas.
+- Mantenimiento.
+
+### 29.2. Arquitectura cliente-servidor
+
+Incorporación futura de:
+
+- Backend.
+- API REST.
+- Base de datos.
+- Autenticación de servidor.
+- Persistencia centralizada.
+- Autorización.
+- Comunicación entre componentes.
+
+Representación conceptual:
+
+```text
+Cliente web
+     |
+     | HTTP / HTTPS
+     v
+API REST
+     |
+     v
+Servicios y lógica de negocio
+     |
+     v
+Acceso a datos
+     |
+     v
+Base de datos
+```
+
+La arquitectura definitiva deberá seleccionarse mediante evaluación técnica.
+
+### 29.3. Tecnologías candidatas
+
+| Área | Alternativas por evaluar |
+|---|---|
+| Frontend | JavaScript vanilla y frameworks cuando exista una necesidad justificada. |
+| Backend | Node.js con Express, ASP.NET Core u otras alternativas pertinentes. |
+| Base de datos | PostgreSQL, MongoDB u otras tecnologías compatibles con el dominio. |
+| API | REST y especificación OpenAPI. |
+| Pruebas de API | Postman y curl. |
+| Infraestructura | Servicios cloud, contenedores y plataformas administradas. |
+| Automatización | GitHub Actions y herramientas complementarias. |
+
+La inclusión de una tecnología como candidata no constituye una decisión definitiva de implementación.
+
+La selección deberá considerar:
+
+- Requisitos del producto.
+- Modelo de datos.
+- Seguridad.
+- Integridad de operaciones.
+- Mantenibilidad.
+- Experiencia del equipo.
+- Costos.
+- Rendimiento.
+- Escalabilidad.
+- Viabilidad técnica.
+
+---
+
+## 30. Arquitectura modular futura
+
+La evolución empresarial requerirá separar responsabilidades funcionales y técnicas.
+
+La arquitectura podrá contemplar módulos relacionados con:
+
+| Módulo | Área de responsabilidad |
+|---|---|
+| Acceso público | Presentación del producto. |
+| Autenticación | Acceso e identificación. |
+| Dashboard | Resumen e indicadores. |
+| Inventarios | Administración de productos y existencias. |
+| Movimientos | Entradas, salidas y ajustes. |
+| Productos avanzados | Clasificaciones, unidades y atributos. |
+| Proveedores | Administración de proveedores. |
+| Compras | Adquisiciones y recepción. |
+| Materias primas | Insumos, disponibilidad y consumos. |
+| Productos terminados | Gestión de productos obtenidos. |
+| Producción | Órdenes y procesos productivos. |
+| Almacenes | Ubicaciones y transferencias. |
+| Lotes y trazabilidad | Seguimiento de registros y productos. |
+| Costos y precios | Gestión de valores e históricos. |
+| Reportes | Consultas, análisis e indicadores. |
+| Usuarios y permisos | Administración y autorización. |
+| Notificaciones | Comunicación de eventos relevantes. |
+| Auditoría | Registro y seguimiento de operaciones. |
+| Integraciones | Comunicación con otros sistemas. |
+| Multiempresa | Administración y aislamiento de organizaciones. |
+| Suscripciones | Planes y condiciones de utilización. |
+| Soporte | Atención y administración de plataforma. |
+| Experiencia de usuario | Preferencias y personalización. |
+
+La separación funcional deberá evaluarse independientemente de la organización visual de los menús.
+
+Un módulo podrá disponer de varias pantallas, y una opción de navegación podrá integrar capacidades de diferentes módulos.
+
+### 30.1. Separación de responsabilidades
+
+La arquitectura futura podrá organizar componentes relacionados con:
+
+- Interfaces.
+- Controladores.
+- Servicios.
+- Lógica de dominio.
+- Repositorios.
+- Modelos.
+- Validaciones.
+- Middleware.
+- Configuración.
+- Pruebas.
+
+La organización definitiva dependerá de las tecnologías y decisiones arquitectónicas adoptadas.
+
+### 30.2. Independencia y dependencias
+
+Se procurará reducir el acoplamiento innecesario entre módulos.
+
+Los cambios deberán evaluar las dependencias existentes.
+
+La separación en carpetas no garantiza por sí misma independencia funcional.
+
+Deberán utilizarse interfaces, contratos, validaciones y pruebas adecuadas para controlar las interacciones entre componentes.
+
+---
+
+## 31. Evolución hacia una plataforma SaaS
+
+La visión futura contempla una aplicación empresarial accesible mediante servicios en la nube.
+
+### 31.1. Capacidades técnicas previstas
+
+- Gestión de organizaciones.
+- Gestión de usuarios.
+- Aislamiento de información.
+- Configuración empresarial.
+- Administración de roles.
+- Planes de utilización.
+- Límites funcionales.
+- Auditoría.
+- Seguridad.
+- Disponibilidad.
+- Monitoreo.
+- Respaldo y recuperación.
+
+### 31.2. Arquitectura multiempresa
+
+Las operaciones deberán ejecutarse dentro del contexto de una organización autorizada.
+
+La información correspondiente a una empresa no deberá quedar accesible para otras organizaciones sin autorización.
+
+Las estrategias de aislamiento deberán evaluarse durante el diseño de la arquitectura y el modelo de datos.
+
+### 31.3. Infraestructura
+
+La evolución hacia una aplicación cloud podrá requerir:
+
+- Servidores de aplicación.
+- Bases de datos administradas.
+- Gestión de configuración.
+- Gestión de secretos.
+- Dominios.
+- Certificados.
+- Monitoreo.
+- Registros técnicos.
+- Respaldos.
+- Entornos diferenciados.
+- Automatización de despliegues.
+
+Estas capacidades representan objetivos futuros y no servicios disponibles en la versión actual.
+
+---
+
+## 32. Entornos de trabajo
+
+Actualmente se contempla un entorno local de desarrollo y una publicación estática mediante GitHub Pages.
+
+En futuras etapas podrán establecerse:
+
+| Entorno | Propósito |
+|---|---|
+| Development | Desarrollo individual y colaborativo. |
+| Testing | Ejecución controlada de pruebas. |
+| Staging | Validación previa a producción. |
+| Production | Operación del producto para usuarios reales. |
+
+La aplicación deberá utilizar configuraciones apropiadas para cada entorno.
+
+Los datos de desarrollo y pruebas no deberán mezclarse innecesariamente con información empresarial real.
+
+La publicación actual en GitHub Pages tiene un propósito demostrativo y no constituye todavía un entorno SaaS empresarial de producción.
+
+---
+
+## 33. Respaldo y recuperación
+
+GitHub permite conservar una copia remota del código fuente y su documentación.
+
+El repositorio no constituye un respaldo automático de la información almacenada mediante localStorage.
+
+Los productos y usuarios registrados desde el navegador no se incorporan automáticamente al historial de Git.
+
+La evolución del sistema deberá contemplar:
+
+- Respaldos de bases de datos.
+- Políticas de conservación.
+- Recuperación de información.
+- Validación de restauraciones.
+- Protección de archivos de respaldo.
+- Evaluación de pérdida de datos aceptable.
+- Evaluación de tiempos de recuperación.
+
+Las estrategias definitivas deberán establecerse antes de operar con información empresarial real.
+
+---
+
+## 34. Documentación técnica futura
+
+Conforme evolucione la aplicación podrán incorporarse especificaciones especializadas.
+
+| Área | Documentación prevista |
+|---|---|
+| Arquitectura | Componentes, responsabilidades y decisiones técnicas. |
+| Backend | Organización interna, servicios y dependencias. |
+| API REST | Endpoints, contratos, autenticación y respuestas. |
+| Base de datos | Esquemas, restricciones y migraciones. |
+| Seguridad | Controles y mecanismos de protección. |
+| Infraestructura | Entornos y configuración de servicios. |
+| DevOps | Integración, despliegue y automatización. |
+| Frontend | Componentes, navegación y sistema de diseño. |
+| Operaciones | Monitoreo, incidencias y recuperación. |
+
+Los documentos especializados deberán crearse conforme exista una necesidad técnica concreta.
+
+El manual técnico conservará su función de referencia general y podrá enlazar las especificaciones correspondientes.
+
+No deberán mantenerse especificaciones completas duplicadas en este manual cuando exista un documento especializado.
+
+---
+
+## 35. Estado técnico actual
+
+| Aspecto | Estado de referencia |
+|---|---|
+| Frontend | Funcional. |
+| Arquitectura cliente | Implementada. |
+| Persistencia local | Implementada. |
+| Autenticación local | Demostrativa. |
+| CRUD de productos | Implementado. |
+| Alertas de stock bajo | Implementadas. |
+| Indicadores dinámicos | Pendientes. |
+| Búsqueda y filtrado | Pendientes de implementación o comprobación. |
+| Accesibilidad | Pendiente de evaluación formal. |
+| Diseño adaptable | Pendiente de evaluación formal. |
+| GitHub Actions | Configurado. |
+| GitHub Pages | Publicación establecida. |
+| Backend | No incorporado. |
+| API REST | No incorporada. |
+| Base de datos centralizada | No incorporada. |
+| Arquitectura empresarial modular | Propuesta. |
+| Multiempresa | Propuesta. |
+| Plataforma SaaS | Visión futura. |
+| Pruebas automatizadas funcionales | Pendientes. |
+
+El estado de referencia deberá actualizarse conforme se incorporen cambios relevantes y se compruebe su funcionamiento.
+
+Los requisitos funcionales y no funcionales conservarán la especificación detallada de sus estados correspondientes.
+
+---
+
+## 36. Mantenimiento del manual técnico
+
+Este manual constituye un documento vivo.
+
+Deberá actualizarse cuando se produzcan cambios relevantes en:
+
+- Arquitectura.
+- Tecnologías.
+- Dependencias.
+- Estructura de archivos.
+- Responsabilidades de componentes.
+- Configuración.
+- Procedimiento de ejecución.
+- Persistencia.
+- Seguridad.
+- Integración continua.
+- Despliegue.
+- Infraestructura.
+- Procesos de mantenimiento.
+
+Las funcionalidades propuestas deberán mantenerse diferenciadas de las implementadas.
+
+Los ejemplos conceptuales deberán identificarse como tales cuando no correspondan directamente al código fuente.
+
+No será necesario actualizar el manual por cada modificación menor que no altere su contenido técnico.
+
+---
+
+## 37. Documentos relacionados
+
+- [README principal](../../README.md)
+- [Documentación del proyecto](../README.md)
+- [Visión y alcance](../01-vision-alcance/vision-y-alcance.md)
+- [Requisitos funcionales](../02-requisitos/requisitos-funcionales.md)
+- [Requisitos no funcionales](../02-requisitos/requisitos-no-funcionales.md)
+- [Reglas de negocio](../02-requisitos/reglas-de-negocio.md)
+- [Matriz de trazabilidad](../02-requisitos/matriz-trazabilidad.md)
+- [Diseño y arquitectura](../05-diseno/diseno.md)
+- [Modelo de datos](../06-modelo-datos/modelo-datos.md)
+- [Plan de pruebas](../07-pruebas/plan-pruebas.md)
+- [Casos de prueba](../07-pruebas/casos-prueba.md)
+- [Manual de usuario](./manual-usuario.md)
+
+---
+
+**Gestor de Inventarios — Manual técnico**

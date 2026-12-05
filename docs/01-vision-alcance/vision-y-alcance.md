@@ -1,203 +1,342 @@
-# Visión y Alcance — CRUD Inventario
+# Visión y alcance — Gestor de Inventarios
 
 ## 1. Nombre del proyecto
 
-**CRUD Inventario — Sistema Web de Gestión de Inventarios**
+**Gestor de Inventarios — Sistema Web de Gestión y Control de Inventarios**
 
 ## 2. Descripción del proyecto
 
-CRUD Inventario es una aplicación web orientada a pequeñas y medianas empresas que necesitan llevar un control organizado de sus productos.
+El Gestor de Inventarios es una aplicación web orientada a la gestión y el control de productos y existencias en pequeñas y medianas empresas.
 
-El sistema permitirá registrar, consultar, actualizar y eliminar productos mediante operaciones CRUD (**Create, Read, Update y Delete**), además de incorporar funciones de búsqueda, categorías, control de existencias y alertas de stock bajo.
+El sistema permite registrar, consultar, actualizar y eliminar productos mediante operaciones CRUD, facilitando la organización de la información y la identificación de productos con niveles bajos de stock.
 
-La primera versión será desarrollada con tecnologías web fundamentales como HTML, CSS y JavaScript, utilizando `localStorage` para almacenar la información directamente en el navegador.
+La primera versión funcional está desarrollada con HTML, CSS y JavaScript Vanilla, utilizando `localStorage` como mecanismo de persistencia de datos del lado del cliente.
+
+El proyecto contempla una evolución progresiva hacia una solución de gestión empresarial, incorporando nuevas funcionalidades, servicios backend, bases de datos y tecnologías cloud conforme evolucionen las necesidades del producto.
 
 ## 3. Problema identificado
 
-Muchos pequeños negocios realizan el control de sus productos mediante cuadernos, registros manuales o archivos poco organizados.
+Muchos pequeños negocios realizan el control de sus productos mediante cuadernos, registros manuales, hojas de cálculo o herramientas poco integradas.
 
 Este tipo de gestión puede generar problemas como:
 
-* Errores en el registro de productos.
-* Dificultad para encontrar información rápidamente.
-* Información duplicada.
-* Desconocimiento de las cantidades disponibles.
-* Falta de control sobre productos con bajo stock.
-* Pérdida o desorganización de información.
-* Procesos lentos de actualización del inventario.
+- Errores en el registro de productos.
+- Dificultad para encontrar información rápidamente.
+- Información duplicada.
+- Desconocimiento de las cantidades disponibles.
+- Falta de control sobre productos con bajo stock.
+- Pérdida o desorganización de información.
+- Procesos lentos de actualización del inventario.
+- Dificultad para realizar seguimiento de los movimientos.
+- Limitaciones para obtener información que facilite la toma de decisiones.
 
-El proyecto busca desarrollar una solución digital sencilla que permita mejorar la organización y consulta de la información del inventario.
+El proyecto busca proporcionar una solución digital accesible que contribuya a mejorar la organización, consulta y control de la información del inventario.
 
 ## 4. Justificación
 
-La implementación de un sistema web de inventarios permite centralizar y organizar la información de los productos, reduciendo algunos de los problemas asociados con los registros manuales.
+La implementación de un sistema web de inventarios permite organizar la información de los productos y reducir algunos de los problemas asociados con los registros manuales.
 
-Además de resolver una necesidad práctica, este proyecto será utilizado como proyecto personal de aprendizaje para aplicar conocimientos de desarrollo web, JavaScript, Git, GitHub, análisis de requisitos, diseño, pruebas y documentación de software.
+El Gestor de Inventarios busca establecer una base tecnológica que facilite la gestión de existencias y pueda adaptarse progresivamente a diferentes necesidades empresariales.
 
-El desarrollo se realizará de manera progresiva, construyendo inicialmente una versión sencilla y posteriormente evolucionando el sistema hacia una arquitectura más completa.
+Además de su propósito funcional, el proyecto constituye una iniciativa de aprendizaje y desarrollo profesional orientada a la aplicación práctica de conocimientos de programación, ingeniería de software, arquitectura, bases de datos, seguridad y tecnologías cloud.
+
+Su desarrollo se realizará de manera progresiva, priorizando la calidad, el mantenimiento y la incorporación de funcionalidades que aporten valor al producto.
 
 ## 5. Objetivo general
 
-Desarrollar un sistema web de gestión de inventarios que permita administrar productos de manera organizada mediante operaciones de registro, consulta, actualización y eliminación, facilitando el control de existencias en pequeñas y medianas empresas.
+Desarrollar y evolucionar una aplicación web que facilite la gestión y el control de inventarios en pequeñas y medianas empresas, permitiendo organizar productos, consultar existencias y mejorar el control de sus operaciones mediante soluciones tecnológicas accesibles.
+
+### Visión del producto
+
+Evolucionar hacia una plataforma web modular, segura y escalable, especializada en la gestión de inventarios y operaciones empresariales de pequeñas y medianas empresas comerciales y productivas.
+
+La plataforma contempla la incorporación progresiva de capacidades relacionadas con:
+
+- Gestión avanzada de productos e inventarios.
+- Movimientos de entrada, salida y ajustes de existencias.
+- Proveedores, compras y abastecimiento.
+- Materias primas e insumos.
+- Productos terminados.
+- Procesos y órdenes de producción.
+- Almacenes, bodegas y ubicaciones.
+- Lotes, vencimientos y trazabilidad.
+- Costos, valoración e historial de precios.
+- Reportes, estadísticas e indicadores empresariales.
+- Gestión de usuarios, roles y permisos.
+- Alertas, notificaciones y auditoría.
+- Integraciones con servicios y sistemas externos.
+- Gestión de múltiples organizaciones.
+
+A largo plazo, se contempla la posibilidad de ofrecer el producto mediante un modelo de software como servicio (SaaS), con infraestructura cloud, arquitectura multiempresa, planes gratuitos, suscripciones y funcionalidades comerciales.
+
+La evolución del producto estará condicionada por las necesidades empresariales identificadas, la viabilidad técnica y económica, los recursos disponibles y la validación con usuarios reales.
+
+Las capacidades funcionales actuales y futuras se encuentran documentadas en la [especificación de requisitos funcionales](../02-requisitos/requisitos-funcionales.md).
 
 ## 6. Objetivos específicos
 
-* Implementar un sistema de registro e inicio de sesión que permita crear cuentas de usuario y acceder al sistema mediante credenciales.
-* Diseñar un panel principal para acceder a las funciones del sistema.
-* Permitir registrar nuevos productos.
-* Mostrar los productos almacenados.
-* Permitir modificar la información de productos existentes.
-* Permitir eliminar productos del inventario.
-* Implementar búsqueda de productos.
-* Organizar productos mediante categorías.
-* Controlar las cantidades disponibles.
-* Identificar productos con stock bajo.
-* Mantener una interfaz sencilla y fácil de utilizar.
-* Organizar el código para facilitar futuras mejoras.
+### Objetivos funcionales
+
+- Facilitar el registro y acceso de usuarios al sistema.
+- Proporcionar un panel de administración del inventario.
+- Permitir el registro, consulta, actualización y eliminación de productos.
+- Facilitar la búsqueda y clasificación de productos.
+- Controlar las cantidades disponibles.
+- Identificar productos con niveles bajos de stock.
+- Proporcionar información relevante para el seguimiento del inventario.
+- Mantener una interfaz sencilla, accesible y fácil de utilizar.
+- Incorporar progresivamente funcionalidades que respondan a necesidades empresariales.
+
+### Objetivos técnicos
+
+El proyecto también tiene como objetivo aplicar y fortalecer conocimientos relacionados con:
+
+- Desarrollo web con HTML, CSS y JavaScript.
+- HTML semántico y diseño responsive.
+- Metodología BEM para CSS.
+- Manipulación del DOM.
+- Persistencia de datos con `localStorage`.
+- Operaciones CRUD.
+- Validación de datos y gestión de sesiones.
+- Organización del código y separación de responsabilidades.
+- Git y GitHub.
+- Versionado semántico (SemVer).
+- Integración y despliegue continuo (CI/CD).
+- Documentación técnica y fundamentos de ingeniería de software.
+
+### Objetivos técnicos a futuro
+
+- Diseño e implementación de servicios backend.
+- Desarrollo y consumo de API REST.
+- Modelado y gestión de bases de datos.
+- Autenticación y autorización del lado del servidor.
+- Pruebas automatizadas de software.
+- Arquitecturas de aplicaciones web.
+- Seguridad y protección de datos.
+- Integración de servicios y sistemas.
+- Despliegue y mantenimiento de aplicaciones cloud.
+- Desarrollo colaborativo y revisión de código.
+- Diseño de arquitecturas multiempresa.
+
+### Objetivos de desarrollo profesional
+
+- Aplicar buenas prácticas de ingeniería de software durante todo el ciclo de vida del producto.
+- Adquirir experiencia en el desarrollo y mantenimiento de aplicaciones empresariales.
+- Fortalecer conocimientos de desarrollo frontend, backend, bases de datos y tecnologías cloud.
+- Aplicar metodologías de planificación y gestión de proyectos de software.
+- Promover el desarrollo colaborativo y la transferencia de conocimiento.
+- Establecer estándares técnicos y convenciones de desarrollo.
+- Fortalecer competencias de liderazgo, coordinación y comunicación técnica.
+- Desarrollar un producto que contribuya al portafolio profesional de sus participantes.
+- Evaluar oportunidades de innovación y comercialización del software.
 
 ## 7. Usuarios del sistema
 
-### Administrador
+### Usuario administrador del inventario
 
-Usuario con acceso a las funciones principales del sistema.
+Representa al usuario encargado de gestionar los productos y consultar la información del inventario.
 
-Podrá:
+Las funcionalidades contempladas para este perfil incluyen:
 
-* Registrar una cuenta
-* Iniciar sesión.
-* Cerrar sesión
-* Registrar productos.
-* Consultar productos.
-* Editar productos.
-* Eliminar productos.
-* Buscar productos por nombre o código.
-* Consultar cantidades disponibles.
-* Visualizar categorías
-* Visualizar alertas de stock bajo.
+- Registro de cuenta.
+- Inicio y cierre de sesión.
+- Registro de productos.
+- Consulta de productos.
+- Edición de productos.
+- Eliminación de productos.
+- Consulta de cantidades disponibles.
+- Visualización de alertas de stock bajo.
+- Búsqueda y clasificación de productos.
 
 ### Empleado
 
-Usuario que podrá consultar información del inventario y realizar determinadas operaciones según los permisos que se definan durante la evolución del proyecto.
+Perfil previsto para futuras versiones del sistema.
 
-> En la versión 1.0 se desarrollará principalmente el flujo del administrador. La gestión completa de roles y permisos podrá evolucionar en versiones posteriores.
+Podrá consultar información y realizar determinadas operaciones según los roles y permisos que se establezcan.
 
-## 8. Alcance de la versión 1.0
+> Actualmente el sistema no implementa una diferenciación efectiva de roles y permisos. El perfil administrador representa el flujo funcional principal de la aplicación.
 
-La primera versión funcional del sistema incluirá:
+## 8. Alcance de la versión v1.0.0
 
-* Registro de usuarios
-* Inicio de sesión con usuarios registrados 
-* cierre de sesión.
-* Detección de correo electronico y nombre de usuario duplicados
-* Validación de credenciales
-* Protección de acceso al dashboard
-* Dashboard o panel principal.
-* Registro de productos.
-* Listado de productos.
-* Consulta de información.
-* Edición de productos.
-* Eliminación de productos.
-* Búsqueda por nombre o código.
-* Clasificación por categorías.
-* Control de cantidades.
-* Definición de stock mínimo.
-* Alertas visuales de stock bajo.
-* Validaciones básicas de formularios.
-* Persistencia de información utilizando `localStorage`.
-* Pruebas manuales de las funcionalidades principales.
-* control de versiones git y github.
+La primera versión funcional del sistema contempla:
 
-## 9. Fuera del alcance de la versión 1.0
+### Página de inicio
 
-Inicialmente no se desarrollarán las siguientes funcionalidades:
+- Presentación del producto.
+- Descripción de sus beneficios.
+- Acceso al inicio de sesión.
+- Acceso al registro de usuarios.
 
-* Facturación.
-* Gestión de ventas.
-* Gestión de compras.
-* Gestión de clientes.
-* Gestión completa de proveedores.
-* Nómina.
-* Reportes avanzados.
-* Backend.
-* APIs externas.
-* Node.js.
-* Bases de datos como MySQL o MongoDB
-* Autenticacion mediante servidor.
-* Base de datos remota.
-* Sincronización entre varios computadores.
-* Gestión avanzada de usuarios y permisos.
-* Sistema multiempresa.
-* Aplicación movil.
+### Autenticación
 
-Estas características podrán analizarse para versiones posteriores segun la evulución del proyecto.
+- Registro de usuarios.
+- Inicio y cierre de sesión.
+- Detección de correos electrónicos y nombres de usuario duplicados.
+- Validación de credenciales.
+- Gestión de sesiones del lado del cliente.
+- Control de acceso al dashboard del lado del cliente.
 
-## 10. Tecnologías iniciales
+### Gestión de inventarios
 
-Para la primera versión se utilizarán únicamente tecnologías conocidas y fundamentales del desarrollo web:
+- Dashboard o panel de administración.
+- Registro de productos.
+- Listado y consulta de productos.
+- Edición de productos.
+- Eliminación de productos.
+- Control de cantidades disponibles.
+- Definición de stock mínimo.
+- Alertas de stock bajo.
+- Validaciones básicas de formularios.
 
-* **HTML:** estructura de las páginas.
-* **CSS:** diseño y presentación de la interfaz.
-* **JavaScript:** lógica y comportamiento del sistema.
-* **localStorage:** almacenamiento inicial de los datos.
-* **Git:** control de versiones.
-* **GitHub:** almacenamiento y seguimiento del repositorio.
-* **Visual Studio Code:** entorno de desarrollo.
-* **Live Server:** ejecución local durante el desarrollo.
+### Características técnicas
 
-Convenciones del proyecto:
-- Se utilizará metodoligía **BEM** para mantener una organización clara y consistente de las clases en HTML y CSS.
-- Se utilizará camelCase para nombres de variables y funciones en JavaScript.
-- Los mensajes de commit se escribirán en **español** y en **modo imperativo**, procurando que describan de forma clara la unidad de trabajo realizada.
-- Los comentarios en el código se escribirán de forma clara y breve, Deberán explicar por qué se realiza una acción o qué responsabilidad tiene una sección del código, evitando comentarios redundantes que solo repitan lo que ya muestra el código.
+- Persistencia de información mediante `localStorage`.
+- Organización del código por responsabilidades.
+- Control de versiones mediante Git y GitHub.
+- Integración continua mediante GitHub Actions.
+- Publicación mediante GitHub Pages.
 
-## 11. Restricciones iniciales
+### Funcionalidades pendientes de consolidación
 
-La versión 1.0 tendrá algunas limitaciones propias de la arquitectura utilizada:
+- Indicadores del dashboard.
+- Buscador de productos.
+- Filtros por categorías.
+- Visualización del nombre del usuario activo.
+- Visualización de fecha y hora.
+- Navegación activa dinámica.
 
-* Los datos estarán almacenados en el navegador mediante `localStorage`.
-* La información no estará sincronizada entre diferentes computadores.
-* El sistema inicialmente no contará con un servidor backend.
-* No existirá todavía una base de datos centralizada.
-* El inicio de sesión inicial será utilizado con fines de aprendizaje y no representará un sistema de autenticación empresarial definitivo.
-* El sistema estará orientado principalmente al uso desde navegadores modernos de escritorio.
+## 9. Fuera del alcance de la versión v1.0.0
+
+Las siguientes funcionalidades no forman parte del alcance actual:
+
+- Backend y API REST.
+- Base de datos centralizada.
+- Autenticación del lado del servidor.
+- Gestión avanzada de usuarios, roles y permisos.
+- Sincronización entre dispositivos.
+- Gestión de movimientos de inventario.
+- Historial de operaciones y auditoría.
+- Gestión de proveedores y compras.
+- Gestión de materias primas.
+- Gestión de producción.
+- Gestión de múltiples almacenes.
+- Reportes avanzados.
+- Soporte multiempresa.
+- Suscripciones y servicios de pago.
+- Facturación.
+- Gestión de ventas y clientes.
+- Aplicación móvil nativa.
+
+Estas funcionalidades podrán evaluarse y priorizarse durante la evolución del producto.
+
+## 10. Tecnologías actuales
+
+| Tecnología | Propósito |
+|---|---|
+| HTML5 | Estructura semántica de las interfaces |
+| CSS3 | Diseño y presentación visual |
+| JavaScript Vanilla | Lógica de aplicación |
+| localStorage | Persistencia local de datos |
+| Boxicons | Iconografía |
+| Git | Control de versiones |
+| GitHub | Gestión del repositorio |
+| GitHub Actions | Integración y despliegue continuo |
+| GitHub Pages | Publicación de la aplicación |
+
+Las convenciones de desarrollo, herramientas y estándares de código se documentan en el manual técnico del proyecto.
+
+### Tecnologías por evaluar
+
+Para futuras etapas se contempla evaluar tecnologías relacionadas con:
+
+- Node.js y Express.
+- PostgreSQL o MongoDB.
+- Postman.
+- OpenAPI.
+- Docker.
+- Herramientas de pruebas automatizadas.
+- Plataformas de infraestructura cloud.
+
+La selección definitiva dependerá de los requisitos y las necesidades arquitectónicas del sistema.
+
+## 11. Restricciones actuales
+
+La versión v1.0.0 presenta las siguientes restricciones:
+
+- Los datos se almacenan en el navegador mediante `localStorage`.
+- La información no se sincroniza entre dispositivos.
+- El sistema no dispone de un servidor backend.
+- No existe una base de datos centralizada.
+- La autenticación tiene un propósito demostrativo.
+- No existen mecanismos de autorización del lado del servidor.
+- No dispone de mecanismos automatizados de respaldo y recuperación.
+- No está preparado para almacenar información sensible ni operar en entornos empresariales de producción.
+
+Estas restricciones serán evaluadas conforme evolucione la arquitectura del sistema.
 
 ## 12. Evolución futura
 
-El proyecto será desarrollado progresivamente.
+El Gestor de Inventarios evolucionará de manera progresiva mediante diferentes etapas de desarrollo.
 
-Una posible evolución será:
+### Etapa 1 — Consolidación funcional
 
-### Versión 1.0
+Mejoras del frontend, indicadores, búsqueda, filtros, validaciones y experiencia de usuario.
 
-Aplicación CRUD utilizando HTML, CSS, JavaScript y `localStorage`.
+### Etapa 2 — Arquitectura cliente-servidor
 
-### Versión 2.0
+Incorporación de backend, API REST, base de datos centralizada, autenticación segura y despliegue cloud.
 
-Incorporación de backend, API y base de datos centralizada.
+### Etapa 3 — Gestión avanzada de inventarios
 
-### Versión 3.0
+Incorporación de movimientos, historial de operaciones, proveedores, compras, roles, permisos y reportes.
 
-Autenticación real mediante servidor, usuarios y roles.
+### Etapa 4 — Validación empresarial
 
-### Versión 4.0
+Evaluación del sistema mediante pruebas piloto, retroalimentación de usuarios y validación de necesidades reales.
 
-Gestión de movimientos de entrada y salida de inventario.
+### Etapa 5 — Ampliación de capacidades empresariales
 
-### Versión 5.0
+Evaluación de módulos de materias primas, productos terminados, producción, almacenes y trazabilidad.
 
-incorporación de proveedores, reportes, estadísticas y nuevas funcionalidades empresariales.
+### Etapa 6 — Evolución hacia SaaS
 
-El alcance de cada versión podrá modificarse según los conocimientos adquiridos y las necesidades identificadas durante el desarrollo.
+Evaluación de una arquitectura multiempresa, servicios cloud, gestión de suscripciones y funcionalidades comerciales.
+
+La evolución del producto estará determinada por los requisitos, las necesidades identificadas, la viabilidad técnica y los resultados obtenidos durante su desarrollo.
+
+Las versiones del software se gestionarán mediante versionado semántico (SemVer).
+
+### Criterios de evolución del producto
+
+La evolución del Gestor de Inventarios se realizará mediante un proceso incremental e iterativo, priorizando la estabilidad, calidad y utilidad de las funcionalidades desarrolladas.
+
+La incorporación de nuevos módulos deberá considerar:
+
+- Necesidades reales de los usuarios.
+- Valor funcional y empresarial.
+- Dependencias entre módulos.
+- Viabilidad técnica y económica.
+- Seguridad e integridad de la información.
+- Mantenibilidad y escalabilidad de la arquitectura.
+- Recursos y capacidades disponibles.
+- Propuestas de mejora de los colaboradores.
+
+Los requisitos preliminares serán especificados detalladamente antes de su implementación.
+
+La planificación estratégica del producto, las etapas de desarrollo, las prioridades y los objetivos de evolución se establecerán en el roadmap del proyecto.
+
+La visión del producto podrá actualizarse conforme se adquieran nuevos conocimientos, se identifiquen oportunidades de mejora y se validen nuevas necesidades empresariales.
 
 ---
 
 ## Estado actual
 
-**Fase:** Análisis y definición del producto.
-* En desarrollo versión 1.0
+**Versión:** v1.0.0
 
-El proyecto ya cuenta con una base inicial de documentación, definición de visión y alcance, requisitos, casos de uso, historias de usuario y otros elementos de análisis.
+**Estado:** Funcional — En desarrollo activo.
 
-Actualmente se encuentra en desarrollo el módulo de autenticación. Ya se ha avanzado en el formulario de login y registro, validación de contraseñas, creación del objeto usuario, almacenamiento de usuarios en localStorage y validación de correo electrónico y nombre de usuario duplicados.
+El proyecto cuenta con una primera versión funcional basada en una arquitectura del lado del cliente, operaciones CRUD, autenticación demostrativa, persistencia local y publicación mediante GitHub Pages.
 
-El siguiente paso del proyecto consiste en continuar con el inicio de sesión utilizando los usuarios almacenados, validar las credenciales, crear la sesión de usuario, proteger el acceso al dashboard e implementar el cierre de sesión.
+Actualmente se encuentra en una etapa de consolidación funcional, actualización de la documentación y planificación de futuras mejoras.
+
+Las siguientes etapas estarán orientadas a fortalecer las funcionalidades existentes y establecer las bases para una futura arquitectura cliente-servidor.

@@ -182,6 +182,7 @@ Gestor-de-Inventarios/
 │   ├── 06-modelo-datos/
 │   ├── 07-pruebas/
 │   ├── 08-manuales/
+|   ├── 09-estandares-y-convenciones/
 │   └── README.md
 │
 ├── js/
@@ -200,9 +201,12 @@ Gestor-de-Inventarios/
 │   └── settings.json
 │
 ├── .gitignore
+├── CHANGELOG.md
+├── CONTRIBUTING.md
 ├── index.html
 ├── LICENSE
-└── README.md
+├── README.md
+└── SECURITY.md
 ```
 
 ---
@@ -287,6 +291,7 @@ La documentación se encuentra organizada en el directorio [`docs/`](./docs/).
 | [Modelo de datos](./docs/06-modelo-datos/) | Definición y organización de las estructuras de datos del sistema |
 | [Pruebas de software](./docs/07-pruebas/) | Plan de pruebas, casos de prueba y evidencias de validación |
 | [Manuales](./docs/08-manuales/) | Manual técnico y manual de usuario |
+| [Estándares y convenciones](./docs/09-estandares-y-convenciones/) | Lineamientos técnicos, convenciones de desarrollo, calidad, seguridad y colaboración |
 
 Para consultar el índice general de documentación, acceder al siguiente enlace:
 
@@ -333,6 +338,20 @@ flowchart TD
 ```
 
 ---
+
+## 🤝 Contribución y mantenimiento
+
+El Gestor de Inventarios promueve un desarrollo organizado, colaborativo y alineado con los estándares técnicos establecidos para el proyecto.
+
+Para conocer los lineamientos de participación, el historial de cambios y los mecanismos de comunicación de vulnerabilidades, consultar los siguientes documentos:
+
+| Documento                                                         | Descripción                                                          |
+| ----------------------------------------------------------------- | -------------------------------------------------------------------- |
+| [Guía de contribución](./CONTRIBUTING.md)                         | Lineamientos para participar y contribuir al desarrollo del proyecto |
+| [Estándares y convenciones](./docs/09-estandares-y-convenciones/) | Criterios técnicos y metodológicos de desarrollo                     |
+| [Historial de cambios](./CHANGELOG.md)                            | Registro de los cambios relevantes de cada versión                   |
+| [Política de seguridad](./SECURITY.md)                            | Comunicación y gestión responsable de vulnerabilidades               |
+
 
 ## 📄 Licencia
 
