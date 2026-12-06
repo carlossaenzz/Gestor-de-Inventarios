@@ -201,11 +201,13 @@ Gestor-de-Inventarios/
 │   └── settings.json
 │
 ├── .gitignore
+├── AGENTS.md
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md
 ├── index.html
 ├── LICENSE
 ├── README.md
+├── ROADMAP.md
 └── SECURITY.md
 ```
 
@@ -339,7 +341,7 @@ flowchart TD
 
 ---
 
-## 🤝 Contribución y mantenimiento
+## 🤝 Gobernanza y evolución del proyecto
 
 El Gestor de Inventarios promueve un desarrollo organizado, colaborativo y alineado con los estándares técnicos establecidos para el proyecto.
 
@@ -347,8 +349,10 @@ Para conocer los lineamientos de participación, el historial de cambios y los m
 
 | Documento                                                         | Descripción                                                          |
 | ----------------------------------------------------------------- | -------------------------------------------------------------------- |
+| [Hoja de ruta](./ROADMAP.md) | Dirección estratégica, objetivos, etapas y evolución prevista del producto. |
 | [Guía de contribución](./CONTRIBUTING.md)                         | Lineamientos para participar y contribuir al desarrollo del proyecto |
-| [Estándares y convenciones](./docs/09-estandares-y-convenciones/) | Criterios técnicos y metodológicos de desarrollo                     |
+| [Estándares y convenciones](./docs/09-estandares-y-convenciones/) | 
+| [Instrucciones para agentes de IA](./AGENTS.md) | Directrices de contexto, trabajo y responsabilidad técnica para agentes de inteligencia artificial. |Criterios técnicos y metodológicos de desarrollo                     |
 | [Historial de cambios](./CHANGELOG.md)                            | Registro de los cambios relevantes de cada versión                   |
 | [Política de seguridad](./SECURITY.md)                            | Comunicación y gestión responsable de vulnerabilidades               |
 
