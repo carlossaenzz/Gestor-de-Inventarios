@@ -69,24 +69,26 @@ Las pruebas correspondientes a la versión v1.0.0 deberán considerar los requis
 | Requisito | Funcionalidad | Estado de implementación de referencia |
 |---|---|---|
 | RF-01 | Visualizar página de inicio | Implementado |
-| RF-02 | Registrar cuenta de usuario | Implementado |
-| RF-03 | Iniciar sesión | Implementado |
+| RF-02 | Registrar cuenta de usuario | Por verificar |
+| RF-03 | Iniciar sesión | Por verificar |
 | RF-04 | Cerrar sesión | Implementado |
-| RF-05 | Visualizar dashboard | Implementado |
+| RF-05 | Visualizar dashboard | Por verificar |
 | RF-06 | Visualizar indicadores del inventario | Pendiente |
-| RF-07 | Mostrar alertas de stock bajo | Implementado |
+| RF-07 | Mostrar alertas de stock bajo | Por verificar |
 | RF-08 | Visualizar información del usuario activo | Pendiente |
 | RF-09 | Identificar la sección activa del dashboard | Pendiente |
-| RF-10 | Registrar productos | Implementado |
+| RF-10 | Registrar productos | Por verificar |
 | RF-11 | Consultar productos | Implementado |
-| RF-12 | Actualizar productos | Implementado |
+| RF-12 | Actualizar productos | Por verificar |
 | RF-13 | Eliminar productos | Implementado |
 | RF-14 | Buscar productos | Pendiente |
-| RF-15 | Clasificar productos por categoría | Por verificar |
+| RF-15 | Clasificar productos por categoría | Implementado |
 | RF-16 | Filtrar productos por categoría | Pendiente |
-| RF-17 | Controlar existencias | Implementado |
+| RF-17 | Controlar existencias | Por verificar |
 
 Los estados representan la situación funcional documentada y deberán contrastarse con la implementación.
+
+El estado «Por verificar» también se usa para funcionalidades incompletas o con defectos conocidos. Las notas de los requisitos funcionales explican cada caso sin cambiar sus criterios de aceptación. La clasificación por categoría está implementada como texto libre, pero sigue pendiente de pruebas funcionales. La revisión del código no equivale a ejecutar esas pruebas.
 
 La existencia de una funcionalidad implementada no implica que sus pruebas hayan sido ejecutadas satisfactoriamente.
 

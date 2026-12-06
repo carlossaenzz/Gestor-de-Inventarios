@@ -98,13 +98,13 @@ Los estándares y convenciones se organizan mediante documentos independientes, 
 | Documento | Descripción |
 |---|---|
 | `estandares-de-codigo.md` | Establece los criterios de escritura, calidad, legibilidad, organización y mantenimiento del código fuente. |
-| `convenciones-de-nomenclatura.md` | Define las convenciones para nombrar variables, funciones, clases, constantes, archivos, directorios y otros elementos del sistema. |
+| `convenciones-de-nomeclatura.md` | Define las convenciones para nombrar variables, funciones, clases, constantes, archivos, directorios y otros elementos del sistema. |
 | `convenciones-git.md` | Establece los lineamientos para la gestión de ramas, commits, integración de cambios y colaboración mediante Git y GitHub. |
 | `versionado-semantico.md` | Define los criterios para identificar, gestionar y publicar las versiones del software. |
 | `estructura-del-proyecto.md` | Describe los criterios de organización de archivos, directorios, componentes y responsabilidades dentro del proyecto. |
 | `documentacion-tecnica.md` | Establece los criterios para elaborar, organizar, actualizar y mantener la documentación del sistema. |
 | `revision-de-codigo.md` | Define los procedimientos y criterios de revisión, validación y aprobación de cambios en el código fuente. |
-| `uso-de-inteligencia-artificial.md` | Establece los lineamientos para el uso responsable de herramientas de inteligencia artificial como apoyo al desarrollo. |
+| `herramientas-de-asistencia.md` | Establece los lineamientos para el uso responsable de herramientas de asistencia al desarrollo, incluyendo inteligencia artificial. |
 | `seguridad-y-buenas-practicas.md` | Define los criterios de seguridad, prevención de vulnerabilidades y protección de la información. |
 
 Esta organización modular permite actualizar cada área técnica de manera independiente, facilitar su consulta y ampliar la documentación conforme evolucionen las necesidades del proyecto.

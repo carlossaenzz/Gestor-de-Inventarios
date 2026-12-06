@@ -195,7 +195,7 @@ Durante su evolución se incorporaron prácticas de ingeniería de software, doc
 - Eliminación de productos.
 - Control básico de existencias.
 - Stock mínimo.
-- Alertas de stock bajo.
+- Identificación de stock bajo en la tabla; panel y contadores de alertas pendientes.
 - Persistencia local.
 - Cierre de sesión.
 

@@ -123,6 +123,8 @@ Las relaciones no necesariamente siguen una secuencia lineal. Un requisito puede
 
 El documento de requisitos correspondiente será la fuente principal del estado de implementación.
 
+El estado «Por verificar» también se usa para funcionalidades incompletas o con defectos conocidos. Las notas de los requisitos funcionales explican cada caso sin cambiar sus criterios de aceptación. La clasificación por categoría está implementada como texto libre, pero sigue pendiente de pruebas funcionales. La revisión del código no equivale a ejecutar esas pruebas.
+
 ### 5.2. Nivel de especificación
 
 | Estado | Descripción |
@@ -166,17 +168,17 @@ El estado de verificación de un requisito no deberá confundirse con el resulta
 
 | RF | Funcionalidad | RN relacionadas | CU | HU | CP principales | Implementación |
 |---|---|---|---|---|---|---|
-| RF-02 | Registrar cuenta de usuario | RN-16, RN-17, RN-18 | CU-02 | HU-02 | CP-01, CP-02, CP-03, CP-22, CP-23, CP-24, CP-44 | Implementado |
-| RF-03 | Iniciar sesión | — | CU-03 | HU-03 | CP-04, CP-05, CP-29, CP-30, CP-44 | Implementado |
+| RF-02 | Registrar cuenta de usuario | RN-16, RN-17, RN-18 | CU-02 | HU-02 | CP-01, CP-02, CP-03, CP-22, CP-23, CP-24, CP-44 | Por verificar |
+| RF-03 | Iniciar sesión | — | CU-03 | HU-03 | CP-04, CP-05, CP-29, CP-30, CP-44 | Por verificar |
 | RF-04 | Cerrar sesión | — | CU-04 | HU-04 | CP-20 | Implementado |
 
 ### 6.3. Dashboard
 
 | RF | Funcionalidad | RN relacionadas | CU | HU | CP principales | Implementación |
 |---|---|---|---|---|---|---|
-| RF-05 | Visualizar dashboard | — | CU-05 | HU-05 | CP-21, CP-28 | Implementado |
+| RF-05 | Visualizar dashboard | — | CU-05 | HU-05 | CP-21, CP-28 | Por verificar |
 | RF-06 | Visualizar indicadores | Por refinar | CU-06 | HU-06 | CP-45, CP-46, CP-47, CP-48, CP-49 | Pendiente |
-| RF-07 | Mostrar alertas de stock bajo | RN-22 | CU-07 | HU-07 | CP-17, CP-18, CP-38, CP-39, CP-40, CP-41, CP-46 | Implementado |
+| RF-07 | Mostrar alertas de stock bajo | RN-22 | CU-07 | HU-07 | CP-17, CP-18, CP-38, CP-39, CP-40, CP-41, CP-46 | Por verificar |
 | RF-08 | Visualizar usuario activo | — | CU-08 | HU-08 | CP-50 | Pendiente |
 | RF-09 | Identificar sección activa | — | CU-09 | HU-09 | CP-51 | Pendiente |
 
@@ -184,14 +186,14 @@ El estado de verificación de un requisito no deberá confundirse con el resulta
 
 | RF | Funcionalidad | RN relacionadas | CU | HU | CP principales | Implementación |
 |---|---|---|---|---|---|---|
-| RF-10 | Registrar productos | RN-01, RN-02, RN-19, RN-20, RN-21 | CU-10 | HU-10 | CP-06, CP-07, CP-19, CP-31, CP-32, CP-33, CP-34, CP-35, CP-49 | Implementado |
+| RF-10 | Registrar productos | RN-01, RN-02, RN-19, RN-20, RN-21 | CU-10 | HU-10 | CP-06, CP-07, CP-19, CP-31, CP-32, CP-33, CP-34, CP-35, CP-49 | Por verificar |
 | RF-11 | Consultar productos | — | CU-11 | HU-11 | CP-08, CP-19, CP-37 | Implementado |
-| RF-12 | Actualizar productos | RN-19, RN-20, RN-21 | CU-12 | HU-12 | CP-09, CP-36, CP-42, CP-49 | Implementado |
+| RF-12 | Actualizar productos | RN-19, RN-20, RN-21 | CU-12 | HU-12 | CP-09, CP-36, CP-42, CP-49 | Por verificar |
 | RF-13 | Eliminar productos | RN-23 | CU-13 | HU-13 | CP-10, CP-11, CP-43, CP-49 | Implementado |
 | RF-14 | Buscar productos | — | CU-14 | HU-14 | CP-12, CP-13, CP-14, CP-54 | Pendiente |
-| RF-15 | Clasificar productos por categoría | Por refinar | CU-15 | HU-15 | CP-15 | Por verificar |
+| RF-15 | Clasificar productos por categoría | Por refinar | CU-15 | HU-15 | CP-15 | Implementado |
 | RF-16 | Filtrar productos por categoría | — | CU-16 | HU-16 | CP-52, CP-53 | Pendiente |
-| RF-17 | Controlar existencias | RN-02, RN-20, RN-21, RN-22 | CU-17 | HU-17 | CP-16, CP-33, CP-34, CP-39, CP-40, CP-41, CP-47 | Implementado |
+| RF-17 | Controlar existencias | RN-02, RN-20, RN-21, RN-22 | CU-17 | HU-17 | CP-16, CP-33, CP-34, CP-39, CP-40, CP-41, CP-47 | Por verificar |
 
 ### 6.5. Experiencia de usuario — Mejora inmediata
 

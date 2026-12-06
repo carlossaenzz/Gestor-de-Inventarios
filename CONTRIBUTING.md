@@ -38,7 +38,7 @@ Los criterios técnicos y metodológicos se encuentran establecidos en el direct
 Entre los documentos de referencia se encuentran:
 
 - [Estándares de código](docs/09-estandares-y-convenciones/estandares-de-codigo.md).
-- [Convenciones de nomenclatura](docs/09-estandares-y-convenciones/convenciones-de-nomenclatura.md).
+- [Convenciones de nomenclatura](docs/09-estandares-y-convenciones/convenciones-de-nomeclatura.md).
 - [Convenciones de Git y GitHub](docs/09-estandares-y-convenciones/convenciones-git.md).
 - [Versionado semántico](docs/09-estandares-y-convenciones/versionado-semantico.md).
 - [Estructura del proyecto](docs/09-estandares-y-convenciones/estructura-del-proyecto.md).

@@ -35,6 +35,7 @@ La documentación se encuentra organizada en diferentes áreas relacionadas con 
 | [06 — Modelo de datos](./06-modelo-datos/) | Describe las entidades, sus atributos y los mecanismos de persistencia de información. |
 | [07 — Pruebas](./07-pruebas/) | Contiene el plan de pruebas, los casos de prueba y las evidencias de validación. |
 | [08 — Manuales](./08-manuales/) | Contiene la documentación de uso, configuración y mantenimiento del sistema. |
+| [09 — Estándares y convenciones](./09-estandares-y-convenciones/) | Establece los lineamientos de código, documentación, seguridad y colaboración. |
 
 ## 🔄 Ciclo de vida del desarrollo
 

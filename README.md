@@ -91,12 +91,15 @@ Actualmente incluye:
 - Registro de nuevos productos.
 - Edición de productos.
 - Eliminación de productos.
-- Identificación de productos con stock bajo.
+- Identificación textual de productos con stock bajo en la tabla.
 - Diseño responsive.
+
+Algunos comportamientos todavía están incompletos: no se comprueban códigos duplicados, cancelar una edición conserva su estado y la redirección sin sesión apunta a un archivo inexistente. Los resultados del registro y los errores de autenticación solo se muestran en consola. Estos problemas siguen pendientes de corrección y verificación funcional.
 
 ### 🚧 Funcionalidades pendientes
 
 - Resumen general del inventario mediante indicadores.
+- Listado y contador dinámicos de la sección de alertas de stock bajo.
 - Buscador de productos.
 - Filtros por categorías.
 - Visualización del nombre del usuario activo.
@@ -309,6 +312,8 @@ El proyecto utiliza GitHub Actions para automatizar los procesos de validación 
 |---|---|
 | [CI](./.github/workflows/ci.yml) | Validación automatizada de la sintaxis JavaScript |
 | [CD](./.github/workflows/cd.yml) | Despliegue de la aplicación mediante GitHub Pages |
+
+CI se activa con `push` y `pull_request`. CD se inicia manualmente mediante `workflow_dispatch`, comprueba sintaxis, prepara el sitio y publica su artefacto; no depende del resultado del workflow CI.
 
 Para más información, consultar el [manual técnico](./docs/08-manuales/manual-tecnico.md).
 

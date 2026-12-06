@@ -114,7 +114,9 @@ El registro permite crear una cuenta local para acceder a las funcionalidades de
 4. Confirmar la contraseña.
 5. Seleccionar el botón de registro.
 6. Comprobar que el registro se haya realizado correctamente.
-7. Acceder a la pantalla de inicio de sesión.
+7. Acceder a la pantalla de inicio de sesión mediante el enlace disponible; el registro no redirige automáticamente.
+
+Los mensajes de éxito y los errores propios del registro se muestran actualmente en la consola del navegador, sin aviso visible en el formulario.
 
 ### 5.3. Validaciones
 
@@ -157,11 +159,13 @@ Si el sistema no permite iniciar sesión, el usuario deberá comprobar:
 - Que la contraseña coincida con la registrada.
 - Que esté utilizando el navegador y origen web donde creó la cuenta.
 
+Los errores de credenciales solo se muestran en consola. El login elimina los espacios al principio y al final de la contraseña, pero el registro los conserva. Esta diferencia es un defecto pendiente de corrección y prueba funcional.
+
 ### 6.3. Sesión activa
 
 El dashboard requiere una sesión activa para acceder mediante el flujo normal de utilización.
 
-Si no existe una sesión, el usuario deberá iniciar sesión nuevamente.
+Si no existe una sesión, el usuario deberá iniciar sesión nuevamente. La redirección automática actual utiliza una ruta incorrecta y puede llevar a una página inexistente; la pantalla válida es `pages/login.html`. Este defecto permanece pendiente de corrección.
 
 ---
 
@@ -190,7 +194,7 @@ La barra lateral permite acceder a las principales secciones del dashboard.
 | Opción | Descripción |
 |---|---|
 | Resumen | Presenta el área destinada a los indicadores generales del inventario. |
-| Alertas | Permite consultar los productos con niveles bajos de existencias. |
+| Alertas | Accede a una sección todavía estática; el estado de stock bajo se consulta en la tabla de productos. |
 | Productos | Permite acceder al catálogo de productos. |
 | Cerrar sesión | Permite finalizar la sesión activa. |
 
@@ -202,7 +206,7 @@ Los indicadores dinámicos serán completados progresivamente en futuras actuali
 
 ### 7.4. Sección de alertas
 
-Permite identificar los productos cuya cantidad disponible es igual o inferior al stock mínimo establecido.
+Está prevista para listar los productos cuya cantidad disponible sea igual o inferior al stock mínimo. Actualmente mantiene un mensaje y contador estáticos; la identificación disponible está en la columna Estado del catálogo.
 
 ### 7.5. Catálogo de productos
 
@@ -260,6 +264,8 @@ Los valores anteriores son ficticios y se presentan únicamente como ejemplo de 
 
 ### 8.4. Validaciones de productos
 
+Las condiciones siguientes describen las validaciones previstas. El formulario usa campos obligatorios y restricciones numéricas HTML, pero JavaScript no comprueba códigos duplicados ni repite la validación de rangos al guardar.
+
 Antes de registrar un producto se deberá comprobar:
 
 - Que el código no esté repetido.
@@ -292,6 +298,8 @@ Para modificar la información de un producto:
 6. Verificar que la información se haya actualizado.
 
 El usuario deberá comprobar los valores antes de confirmar la operación.
+
+Cancelar o cerrar una edición no borra su estado interno. Por eso, al abrir después «Nuevo producto» puede seguir seleccionado el producto anterior. Este defecto está pendiente de reproducción mediante pruebas funcionales.
 
 ### 8.7. Eliminar un producto
 
@@ -362,7 +370,7 @@ En esta versión, el cambio se realiza directamente mediante la edición del pro
 
 ## 10. Alertas de stock bajo
 
-Las alertas permiten identificar los productos cuya cantidad disponible es igual o inferior al stock mínimo establecido.
+La columna Estado muestra «Stock bajo» cuando la cantidad es igual o inferior al mínimo. El panel de alertas y sus contadores todavía no funcionan: «0 Alertas» y el mensaje sin alertas son textos fijos que no reflejan los productos registrados.
 
 ### 10.1. Interpretación de existencias
 
@@ -376,6 +384,10 @@ Las alertas permiten identificar los productos cuya cantidad disponible es igual
 
 ### 10.2. Consulta de alertas
 
+**Implementación identificada:** consultar la columna Estado de la tabla. El mínimo se puede revisar al abrir la edición.
+
+**Procedimiento previsto para el panel, aún sin implementar:**
+
 1. Acceder al dashboard.
 2. Seleccionar la sección de alertas.
 3. Consultar los productos identificados con stock bajo.
@@ -384,7 +396,7 @@ Las alertas permiten identificar los productos cuya cantidad disponible es igual
 
 ### 10.3. Actualización de alertas
 
-Cuando se modifique la cantidad o el stock mínimo de un producto, deberá comprobarse nuevamente su condición de existencias.
+Cuando se guarda un producto, la tabla vuelve a calcular el estado de existencias. El panel separado de alertas y sus contadores no se actualizan todavía.
 
 Un producto que supere el stock mínimo dejará de cumplir la condición de stock bajo.
 
@@ -466,7 +478,7 @@ Ingresar los siguientes productos de ejemplo:
 
 ### 13.3. Consultar las alertas
 
-Los productos que deberán cumplir la condición de stock bajo son:
+Consultar la columna Estado de la tabla; el panel separado no está implementado. Los productos que deberán cumplir la condición de stock bajo son:
 
 - Leche.
 - Azúcar.
@@ -499,10 +511,10 @@ Este ejercicio representa un ejemplo de uso y no constituye evidencia de una pru
 | No carga la aplicación. | Problemas de conexión o disponibilidad. | Comprobar la conexión y recargar la página. |
 | No puedo registrarme. | Información incompleta o duplicada. | Revisar los campos del formulario. |
 | No puedo iniciar sesión. | Credenciales incorrectas o cuenta inexistente. | Comprobar los datos registrados. |
-| El dashboard redirige al login. | No existe una sesión activa. | Iniciar sesión nuevamente. |
-| No puedo registrar un producto. | Datos inválidos o código duplicado. | Revisar la información ingresada. |
+| El dashboard sin sesión abre una página inexistente. | La redirección automática utiliza una ruta incorrecta. | Acceder a `pages/login.html`; corrección del defecto pendiente. |
+| No puedo registrar un producto. | Datos que incumplen las restricciones HTML o un error de ejecución/almacenamiento. | Revisar los campos; el código duplicado no se rechaza actualmente. |
 | No aparecen mis productos. | Se está utilizando otro navegador u origen web. | Regresar al entorno donde se registraron. |
-| Un producto aparece en alertas. | Su cantidad es igual o inferior al stock mínimo. | Revisar sus existencias. |
+| Un producto aparece como «Stock bajo» en la tabla. | Su cantidad es igual o inferior al stock mínimo. | Revisar sus existencias; el panel de alertas es estático. |
 | No aparecen los iconos. | Problemas de conexión con recursos externos. | Comprobar la conexión y recargar la página. |
 | Una opción visual no funciona. | Funcionalidad todavía no implementada. | Consultar las capacidades disponibles de la versión. |
 | Se eliminó un producto accidentalmente. | Eliminación confirmada por el usuario. | Registrar nuevamente el producto si se dispone de sus datos. |

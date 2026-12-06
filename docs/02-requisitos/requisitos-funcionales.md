@@ -156,7 +156,9 @@ Permitir que una persona registre las credenciales necesarias para acceder poste
 
 **Prioridad:** Alta.
 
-**Estado de implementación:** Implementado.
+**Estado de implementación:** Por verificar.
+
+**Implementación identificada:** Parcial. `js/registro.js` guarda la cuenta y limpia el formulario, pero solo muestra los resultados en consola y no redirige al login. El flujo completo sigue pendiente de verificación funcional.
 
 **Datos iniciales de la cuenta:**
 
@@ -200,7 +202,9 @@ Controlar el acceso al sistema antes de permitir la gestión del inventario.
 
 **Prioridad:** Alta.
 
-**Estado de implementación:** Implementado.
+**Estado de implementación:** Por verificar.
+
+**Implementación identificada:** Parcial. `js/login.js` compara las credenciales y crea la sesión, pero solo muestra los errores en consola. El login aplica `trim()` a la contraseña y el registro la guarda sin recortar. Esta diferencia provoca un defecto con los espacios al principio o al final de la contraseña, pendiente de corrección y prueba funcional.
 
 **Dependencias:**
 
@@ -271,7 +275,9 @@ Centralizar la información y las herramientas necesarias para la administració
 
 **Prioridad:** Alta.
 
-**Estado de implementación:** Implementado.
+**Estado de implementación:** Por verificar.
+
+**Implementación identificada:** Parcial. El dashboard comprueba la sesión al cargar. Si no existe, `js/dashboard.js` intenta redirigir a `../login.html` desde `pages/dashboard.html`, pero ese archivo no existe. Además, el listado de alertas no se actualiza. El flujo completo sigue pendiente de verificación funcional.
 
 **Dependencias:**
 
@@ -307,6 +313,8 @@ Facilitar la consulta rápida de información relevante para el control de exist
 
 **Estado de implementación:** Pendiente.
 
+**Decisión pendiente:** el dashboard reserva una tarjeta visual para categorías, mientras esta especificación propone valor estimado. El conjunto definitivo y sus fórmulas requieren revisión humana; se conservan las propuestas siguientes sin seleccionar una alternativa.
+
 **Indicadores propuestos:**
 
 - Total de productos registrados.
@@ -340,7 +348,9 @@ Facilitar la identificación de productos que requieren atención o reposición.
 
 **Prioridad:** Media.
 
-**Estado de implementación:** Implementado.
+**Estado de implementación:** Por verificar.
+
+**Implementación identificada:** Parcial. `js/productos.js` muestra «Stock bajo» en la tabla cuando `cantidad <= stockMinimo`. La sección `lowStockList` y los contadores de `pages/dashboard.html` todavía muestran contenido fijo. Su actualización está pendiente y el comportamiento no se ha verificado con pruebas funcionales.
 
 **Criterios de aceptación:**
 
@@ -432,7 +442,9 @@ Mantener actualizado el inventario con la información de los productos disponib
 
 **Prioridad:** Alta.
 
-**Estado de implementación:** Implementado.
+**Estado de implementación:** Por verificar.
+
+**Implementación identificada:** Parcial. `js/productos.js` registra y guarda productos, pero no comprueba si el código ya existe. El formulario usa restricciones HTML para los campos obligatorios y numéricos; el guardado no repite estas validaciones ni muestra un mensaje de éxito. Falta completar estos comportamientos y verificar el flujo con pruebas funcionales.
 
 **Datos iniciales del producto:**
 
@@ -500,7 +512,9 @@ Mantener actualizada y corregir la información del inventario.
 
 **Prioridad:** Alta.
 
-**Estado de implementación:** Implementado.
+**Estado de implementación:** Por verificar.
+
+**Implementación identificada:** Parcial. `js/productos.js` permite editar y guardar productos, pero no comprueba códigos duplicados ni muestra un mensaje de éxito. Cancelar o cerrar el diálogo no restablece `productoEditandoId`, por lo que «Nuevo producto» conserva el estado de la edición anterior. El flujo completo sigue pendiente de verificación funcional.
 
 **Criterios de aceptación:**
 
@@ -588,7 +602,9 @@ Mejorar la organización de los productos registrados en el inventario.
 
 **Prioridad:** Media.
 
-**Estado de implementación:** Por verificar.
+**Estado de implementación:** Implementado.
+
+**Implementación identificada:** `js/productos.js` permite registrar, mostrar y editar la categoría como texto libre. No hay un catálogo independiente de categorías ni un filtro funcional. Este comportamiento sigue pendiente de verificación funcional.
 
 **Criterios de aceptación:**
 
@@ -647,7 +663,9 @@ Permitir conocer las existencias disponibles dentro del inventario.
 
 **Prioridad:** Alta.
 
-**Estado de implementación:** Implementado.
+**Estado de implementación:** Por verificar.
+
+**Implementación identificada:** Parcial. `js/productos.js` permite editar y mostrar la cantidad. El formulario impide valores negativos mediante restricciones HTML, pero el guardado no repite esa validación. Las validaciones y la persistencia siguen pendientes de verificación funcional.
 
 **Criterios de aceptación:**
 
@@ -668,22 +686,22 @@ El control de existencias se realiza mediante la modificación directa de las ca
 | Identificador | Módulo | Requisito | Prioridad | Estado |
 |---|---|---|---|---|
 | RF-01 | Acceso público | Visualizar página de inicio | Alta | Implementado |
-| RF-02 | Autenticación | Registrar cuenta de usuario | Alta | Implementado |
-| RF-03 | Autenticación | Iniciar sesión | Alta | Implementado |
+| RF-02 | Autenticación | Registrar cuenta de usuario | Alta | Por verificar |
+| RF-03 | Autenticación | Iniciar sesión | Alta | Por verificar |
 | RF-04 | Autenticación | Cerrar sesión | Alta | Implementado |
-| RF-05 | Dashboard | Visualizar dashboard | Alta | Implementado |
+| RF-05 | Dashboard | Visualizar dashboard | Alta | Por verificar |
 | RF-06 | Dashboard | Visualizar indicadores del inventario | Alta | Pendiente |
-| RF-07 | Dashboard | Mostrar alertas de stock bajo | Media | Implementado |
+| RF-07 | Dashboard | Mostrar alertas de stock bajo | Media | Por verificar |
 | RF-08 | Dashboard | Visualizar información del usuario activo | Media | Pendiente |
 | RF-09 | Dashboard | Identificar la sección activa del dashboard | Media | Pendiente |
-| RF-10 | Inventarios | Registrar productos | Alta | Implementado |
+| RF-10 | Inventarios | Registrar productos | Alta | Por verificar |
 | RF-11 | Inventarios | Consultar productos | Alta | Implementado |
-| RF-12 | Inventarios | Actualizar productos | Alta | Implementado |
+| RF-12 | Inventarios | Actualizar productos | Alta | Por verificar |
 | RF-13 | Inventarios | Eliminar productos | Alta | Implementado |
 | RF-14 | Inventarios | Buscar productos | Alta | Pendiente |
-| RF-15 | Inventarios | Clasificar productos por categoría | Media | Por verificar |
+| RF-15 | Inventarios | Clasificar productos por categoría | Media | Implementado |
 | RF-16 | Inventarios | Filtrar productos por categoría | Media | Pendiente |
-| RF-17 | Inventarios | Controlar existencias | Alta | Implementado |
+| RF-17 | Inventarios | Controlar existencias | Alta | Por verificar |
 
 ---
 

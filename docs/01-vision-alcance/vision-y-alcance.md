@@ -198,6 +198,8 @@ La primera versión funcional del sistema contempla:
 
 ### Funcionalidades pendientes de consolidación
 
+El alcance anterior describe las funcionalidades previstas. Actualmente, la tabla identifica el stock bajo, pero el listado y los contadores de alertas muestran contenido fijo. El registro y la edición no comprueban códigos duplicados, y la redirección sin sesión apunta a un archivo inexistente. Estas limitaciones están pendientes de corrección; no cambian el alcance definido.
+
 - Indicadores del dashboard.
 - Buscador de productos.
 - Filtros por categorías.

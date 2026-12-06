@@ -966,8 +966,9 @@ El proyecto conserva propuestas visuales relacionadas con:
 - Diseño del dashboard.
 - Gestión de productos.
 - Distribución de interfaces.
-- Wireframes.
-- Navegación general.
+- Página de inicio, inicio de sesión y registro.
+
+El catálogo incluye seis mockups conceptuales en PNG. Actualmente no se incluye un wireframe independiente. El diagrama DN-01, ubicado en `diagramas/`, representa la navegación general.
 
 Los recursos existentes constituyen referencias y antecedentes del proceso de diseño.
 
@@ -1041,7 +1042,7 @@ Se recomienda utilizar formatos editables y representaciones SVG cuando resulte 
 
 ### 15.3. Diagramas actuales
 
-Los siguientes diagramas representan la navegación y la arquitectura lógica correspondiente a la versión actual del Gestor de Inventarios.
+Los siguientes diagramas describen la navegación y la arquitectura lógica de la versión actual y sus mejoras previstas. Algunos comportamientos todavía están incompletos: DN-01 muestra la redirección prevista al login, pero la ruta sin sesión es incorrecta. DA-01 incluye alertas, aunque solo la tabla identifica stock bajo; el panel de alertas sigue pendiente.
 
 #### DN-01 — Navegación general
 

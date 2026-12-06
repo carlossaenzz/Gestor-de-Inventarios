@@ -13,16 +13,27 @@ Este directorio reúne las representaciones gráficas de la navegación, la arqu
 
 ## 2. Antecedentes
 
-El archivo `diagrama-navegacion-v1.0.png` se conserva como antecedente del diseño. DN-01 constituye una representación actualizada según la especificación documental. Los diagramas no certifican la implementación ni sustituyen las pruebas.
+El diagrama `diagrama-navegacion-v1.0.png` fue reemplazado por el diagrama DN-01. La versión anterior puede consultarse en el historial de Git.
+
+Los diagramas permiten comprender la estructura y navegación del sistema, pero no sustituyen las pruebas de software ni garantizan que las funcionalidades estén implementadas.
 
 ## 3. Nomenclatura y formatos
 
-- DN: diagrama de navegación.
-- DA: diagrama de arquitectura.
-- Identificador numérico estable y nombre descriptivo en kebab-case.
-- SVG para visualizar en GitHub y Draw.io para mantener el original editable.
+Para facilitar la identificación y el mantenimiento de los diagramas, se establecen las siguientes convenciones:
 
-Ejemplo: `DA-01-arquitectura-actual.svg` y `DA-01-arquitectura-actual.drawio`.
+- **DN:** diagrama de navegación.
+- **DA:** diagrama de arquitectura.
+- Identificador numérico único y estable.
+- Nombre descriptivo en `kebab-case`.
+- Formato SVG para su visualización en GitHub.
+- Formato Draw.io para conservar una versión editable.
+
+**Ejemplo de nomenclatura:**
+
+- `DA-01-arquitectura-actual.svg`
+- `DA-01-arquitectura-actual.drawio`
+
+Actualmente, el directorio contiene únicamente los diagramas en formato SVG.
 
 ## 4. Mantenimiento
 

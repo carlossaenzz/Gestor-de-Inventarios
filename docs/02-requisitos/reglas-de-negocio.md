@@ -103,6 +103,8 @@ Las siguientes reglas describen condiciones asociadas con las funcionalidades ac
 
 Su cumplimiento deberá comprobarse mediante los casos de prueba correspondientes.
 
+**Implementación identificada:** `js/registro.js` comprueba que el correo y el nombre de usuario no estén repetidos y que las contraseñas coincidan. `js/productos.js` calcula el estado de stock bajo en la tabla y pide confirmación antes de eliminar, pero no comprueba códigos duplicados. Las restricciones numéricas dependen del HTML. Por tanto, las reglas siguientes solo se cumplen parcialmente y todavía requieren pruebas funcionales.
+
 ### RN-16 — Unicidad del correo electrónico
 
 **Descripción:**

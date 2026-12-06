@@ -172,7 +172,9 @@ El visitante consulta la información disponible y abandona la página sin regis
 
 **Actor principal:** Nuevo usuario.
 
-**Estado de implementación:** Implementado.
+**Estado de implementación:** Por verificar.
+
+**Implementación identificada:** Parcial. `js/registro.js` guarda la cuenta y limpia el formulario, pero solo muestra los resultados en consola y no redirige al login. El flujo completo sigue pendiente de verificación funcional.
 
 **Objetivo:**
 
@@ -240,7 +242,9 @@ El registro y almacenamiento de cuentas se realizan del lado del cliente con fin
 
 **Actor principal:** Usuario registrado.
 
-**Estado de implementación:** Implementado.
+**Estado de implementación:** Por verificar.
+
+**Implementación identificada:** Parcial. `js/login.js` compara las credenciales y crea la sesión, pero solo muestra los errores en consola. El login aplica `trim()` a la contraseña y el registro la guarda sin recortar. Esta diferencia provoca un defecto con los espacios al principio o al final de la contraseña, pendiente de corrección y prueba funcional.
 
 **Objetivo:**
 
@@ -326,7 +330,9 @@ Deberá existir una sesión activa.
 
 **Actor principal:** Usuario autenticado.
 
-**Estado de implementación:** Implementado.
+**Estado de implementación:** Por verificar.
+
+**Implementación identificada:** Parcial. El dashboard comprueba la sesión al cargar. Si no existe, `js/dashboard.js` intenta redirigir a `../login.html` desde `pages/dashboard.html`, pero ese archivo no existe. Además, el listado de alertas no se actualiza. El flujo completo sigue pendiente de verificación funcional.
 
 **Objetivo:**
 
@@ -405,7 +411,9 @@ Los indicadores definitivos y sus fórmulas deberán establecerse antes de imple
 
 **Actor principal:** Usuario autenticado.
 
-**Estado de implementación:** Implementado.
+**Estado de implementación:** Por verificar.
+
+**Implementación identificada:** Parcial. `js/productos.js` muestra «Stock bajo» en la tabla cuando `cantidad <= stockMinimo`. La sección `lowStockList` y los contadores de `pages/dashboard.html` todavía muestran contenido fijo. Su actualización está pendiente y el comportamiento no se ha verificado con pruebas funcionales.
 
 **Objetivo:**
 
@@ -521,7 +529,9 @@ La navegación refleja la sección activa.
 
 **Actor principal:** Usuario autenticado.
 
-**Estado de implementación:** Implementado.
+**Estado de implementación:** Por verificar.
+
+**Implementación identificada:** Parcial. `js/productos.js` registra y guarda productos, pero no comprueba si el código ya existe. El formulario usa restricciones HTML para los campos obligatorios y numéricos; el guardado no repite estas validaciones ni muestra un mensaje de éxito. Falta completar estos comportamientos y verificar el flujo con pruebas funcionales.
 
 **Objetivo:**
 
@@ -612,7 +622,9 @@ El usuario obtiene la información disponible sin modificar los registros.
 
 **Actor principal:** Usuario autenticado.
 
-**Estado de implementación:** Implementado.
+**Estado de implementación:** Por verificar.
+
+**Implementación identificada:** Parcial. `js/productos.js` permite editar y guardar productos, pero no comprueba códigos duplicados ni muestra un mensaje de éxito. Cancelar o cerrar el diálogo no restablece `productoEditandoId`, por lo que «Nuevo producto» conserva el estado de la edición anterior. El flujo completo sigue pendiente de verificación funcional.
 
 **Objetivo:**
 
@@ -749,7 +761,9 @@ El usuario obtiene los resultados de la búsqueda sin modificar los datos almace
 
 **Actor principal:** Usuario autenticado.
 
-**Estado de implementación:** Por verificar.
+**Estado de implementación:** Implementado.
+
+**Implementación identificada:** `js/productos.js` permite registrar, mostrar y editar la categoría como texto libre. No hay un catálogo independiente de categorías ni un filtro funcional. Este comportamiento sigue pendiente de verificación funcional.
 
 **Objetivo:**
 
@@ -831,7 +845,9 @@ El listado refleja el filtro seleccionado sin modificar los datos almacenados.
 
 **Actor principal:** Usuario autenticado.
 
-**Estado de implementación:** Implementado.
+**Estado de implementación:** Por verificar.
+
+**Implementación identificada:** Parcial. `js/productos.js` permite editar y mostrar la cantidad. El formulario impide valores negativos mediante restricciones HTML, pero el guardado no repite esa validación. Las validaciones y la persistencia siguen pendientes de verificación funcional.
 
 **Objetivo:**
 
@@ -1140,9 +1156,9 @@ El siguiente diagrama representa las principales
 interacciones entre los actores y el Gestor de
 Inventarios.
 
-![Diagrama general de casos de uso](./diagramas/DCU-01-general.svg)
+![Diagrama general de casos de uso](./diagramas-uml/DCU-01-general.svg)
 
-[Consultar archivo editable](./diagramas/DCU-01-general.drawio)
+[Consultar archivo editable](./diagramas-uml/DCU-01-general.drawio)
 
 ### 7.1. Relaciones UML
 
@@ -1207,7 +1223,7 @@ su correspondiente representación en formato SVG.
 Los diagramas de futuros módulos se elaborarán
 progresivamente antes de su implementación.
 
-Consultar el [índice de diagramas](./diagramas/README.md).
+Consultar el [índice de diagramas](./diagramas-uml/README.md).
 
 ---
 

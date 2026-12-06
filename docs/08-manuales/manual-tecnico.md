@@ -66,7 +66,7 @@ La versión v1.0.0 incorpora una página de presentación pública, interfaces d
 - Eliminación de productos.
 - Control de existencias.
 - Definición de stock mínimo.
-- Alertas de stock bajo.
+- Identificación textual de stock bajo en la tabla; panel de alertas pendiente.
 - Persistencia local.
 - Cierre de sesión.
 
@@ -77,7 +77,7 @@ La versión v1.0.0 incorpora una página de presentación pública, interfaces d
 - Identificación dinámica de la sección activa.
 - Búsqueda funcional de productos.
 - Filtrado por categorías.
-- Revisión de la clasificación de productos.
+- Pruebas funcionales de la clasificación de productos por categoría, ya disponible como texto libre.
 - Visualización de fecha y hora.
 - Mejoras de accesibilidad.
 - Mejoras de diseño adaptable.
@@ -239,6 +239,7 @@ Gestor-de-Inventarios/
 │   ├── 06-modelo-datos/
 │   ├── 07-pruebas/
 │   ├── 08-manuales/
+│   ├── 09-estandares-y-convenciones/
 │   └── README.md
 │
 ├── .gitignore
@@ -379,7 +380,8 @@ Responsabilidad principal: autenticación local.
 - Consulta de usuarios registrados.
 - Gestión del inicio de sesión.
 - Redirección hacia el dashboard.
-- Comunicación de errores de autenticación.
+- Comunicación de errores de autenticación mediante consola.
+- Cierre de sesión desde el botón del dashboard.
 
 ### 9.2. js/registro.js
 
@@ -392,7 +394,7 @@ Responsabilidad principal: registro local de usuarios.
 - Comprobación de datos duplicados.
 - Confirmación de contraseña.
 - Registro de usuarios.
-- Navegación posterior al registro.
+- Mensajes en consola y limpieza del formulario; no hay redirección automática al login.
 
 ### 9.3. js/dashboard.js
 
@@ -401,11 +403,10 @@ Responsabilidad principal: comportamiento de la interfaz interna.
 Área funcional:
 
 - Comprobación de la sesión activa.
-- Control de acceso a la interfaz.
-- Gestión del cierre de sesión.
-- Coordinación de componentes del dashboard.
-- Integración de funcionalidades del inventario.
-- Actualización de información visual.
+- Intento de redirección cuando no existe sesión.
+- Apertura y cierre del menú lateral responsive.
+
+El cierre de sesión corresponde a `js/login.js`. Indicadores, usuario activo, fecha, navegación activa y panel de alertas no tienen lógica dinámica implementada.
 
 Las mejoras pendientes relacionadas con indicadores, información del usuario y navegación dinámica deberán incorporarse progresivamente.
 
@@ -425,7 +426,7 @@ Comprende o podrá comprender:
 - Búsqueda y filtrado.
 - Evaluación del stock mínimo.
 
-La distribución exacta de estas operaciones entre `productos.js` y `dashboard.js` deberá mantenerse conforme a la implementación real.
+`js/productos.js` implementa el diálogo, CRUD, renderizado y evaluación del stock en la tabla. Búsqueda y filtrado permanecen pendientes; las validaciones dependen principalmente del HTML y no se comprueban códigos duplicados.
 
 ### 9.5. js/storage.js
 
@@ -440,9 +441,7 @@ Comprende operaciones relacionadas con:
 - Gestión de sesiones.
 - Serialización y recuperación de datos.
 
-Se procurará centralizar progresivamente las operaciones de almacenamiento para evitar duplicaciones innecesarias.
-
-La existencia de este archivo no implica que todas las operaciones de persistencia se encuentren centralizadas actualmente.
+Las llamadas actuales a `localStorage` están centralizadas en este archivo. No se validan estructuras recuperadas ni se capturan errores de lectura, JSON o escritura.
 
 ---
 
@@ -547,7 +546,7 @@ En una implementación definitiva, los errores de recuperación deberán manejar
 
 ### 11.4. Claves de almacenamiento
 
-Las claves reales utilizadas por la aplicación deberán consultarse en `storage.js` y en los archivos JavaScript que accedan directamente a `localStorage`.
+`js/storage.js` utiliza `crudInventario_usuarios` (`USERS_KEY`), `crudInventario_sesion` (`SESSION_KEY`) y `crudInventario_productos` (`PRODUCTS_KEY`). Los ejemplos anteriores con la clave `productos` son ilustrativos. Ante una clave ausente devuelve `[]` para usuarios/productos y `null` para sesión; las escrituras reemplazan el objeto o colección completos.
 
 Antes de modificar una clave deberá evaluarse su impacto sobre la información almacenada anteriormente.
 
@@ -600,8 +599,10 @@ Comprobación de duplicados
 Registro local del usuario
           |
           v
-Confirmación y navegación
+Mensaje en consola y limpieza del formulario
 ```
+
+El registro no redirige al login. Los duplicados de correo y username se comparan sin distinguir mayúsculas.
 
 ### 12.2. Inicio de sesión
 
@@ -627,11 +628,13 @@ Consulta de usuarios registrados
             Dashboard
 ```
 
+Los errores se comunican solo en consola. El login recorta la contraseña con `trim()`, mientras el registro la conserva: existe un defecto con espacios extremos, pendiente de corrección y prueba funcional.
+
 ### 12.3. Control de acceso
 
 La aplicación comprueba la existencia de una sesión local antes de permitir el acceso normal al dashboard.
 
-Este mecanismo puede evitar accesos accidentales dentro del flujo de navegación, pero no constituye un control de autorización seguro.
+`js/dashboard.js` contiene un error de redirección: usa `../login.html` desde `pages/dashboard.html`, pero el login está en `pages/login.html`. Además, solo comprueba que la sesión recuperada tenga un valor verdadero; no valida su estructura ni su expiración. Este mecanismo no ofrece autorización segura y sigue pendiente de pruebas funcionales.
 
 ### 12.4. Cierre de sesión
 
@@ -705,7 +708,7 @@ Guardar cambios
 Actualizar interfaz
 ```
 
-La lógica deberá respetar las restricciones establecidas en los requisitos y reglas de negocio.
+La lógica deberá respetar las restricciones establecidas en los requisitos y reglas de negocio. Los flujos anteriores muestran el comportamiento previsto, pero todavía hay limitaciones: crear y editar no comprueban códigos duplicados ni validan los rangos en JavaScript. Al editar, `fechaActualizacion` pasa del formato ISO al resultado de `toDateString()`. Cancelar o cerrar una edición no restablece el ID del producto en edición. Además, el botón de cierre no tiene `type="button"` y podría enviar el formulario; falta comprobarlo en el navegador. La eliminación usa `confirm()`; el modal personalizado sigue pendiente.
 
 En versiones empresariales, las políticas de eliminación podrán sustituirse por desactivación o archivado cuando sea necesario conservar información histórica.
 
@@ -732,6 +735,8 @@ function tieneStockBajo(producto) {
     return producto.cantidad <= producto.stockMinimo;
 }
 ```
+
+La comparación anterior se ejecuta al renderizar la tabla en `js/productos.js`. `lowStockList`, `alertCount` y `lowStockCount` mantienen contenido estático; el panel y contadores de alertas no están implementados.
 
 ### 14.2. Estado derivado
 
@@ -1030,7 +1035,7 @@ El proyecto utiliza GitHub Actions para automatizar procesos técnicos.
 
 La integración continua permite ejecutar comprobaciones automatizadas sobre el código fuente.
 
-La configuración actual utiliza Node.js 24 como entorno para verificar la sintaxis JavaScript.
+El workflow `ci.yml` se activa con `push` y `pull_request` y usa Node.js 24 para comprobar la sintaxis JavaScript. El comando `find ... -exec node --check ... \;` puede terminar sin indicar un fallo global aunque un archivo tenga errores de sintaxis. Este problema sigue pendiente de revisión en el workflow.
 
 Una comprobación equivalente puede realizarse localmente mediante:
 
@@ -1056,13 +1061,17 @@ Actualmente deberán complementarse estas comprobaciones con pruebas funcionales
 
 GitHub Pages permite publicar la aplicación estática.
 
-El proceso de despliegue se encuentra definido en `cd.yml`.
+El despliegue se inicia manualmente con `workflow_dispatch` en `cd.yml`. El job `preparar` comprueba la sintaxis, copia `index.html`, `css`, `js`, `pages` y `assets` a `sitio/`, comprueba que existan las cuatro páginas y sube el artefacto. Después, el job `publicar` despliega en el entorno `github-pages` con permisos `pages: write` e `id-token: write`.
+
+`publicar` depende de `preparar`, pero no del workflow CI. Las publicaciones usan el grupo de concurrencia `github-pages` y no cancelan la ejecución en curso.
 
 La aplicación publicada puede consultarse en:
 
 [Gestor de Inventarios](https://carlossaenzz.github.io/Gestor-de-Inventarios/)
 
 ### 21.4. Representación de los procesos
+
+El esquema siguiente es conceptual. En la configuración actual, `push` y `pull_request` activan CI, mientras que CD se inicia manualmente con `workflow_dispatch`. Los workflows son independientes.
 
 ```text
 Cambios en el repositorio
@@ -1835,14 +1844,14 @@ No deberán mantenerse especificaciones completas duplicadas en este manual cuan
 | Arquitectura cliente | Implementada. |
 | Persistencia local | Implementada. |
 | Autenticación local | Demostrativa. |
-| CRUD de productos | Implementado. |
-| Alertas de stock bajo | Implementadas. |
+| CRUD de productos | Operaciones implementadas; validaciones y estado del diálogo incompletos, con ejecución no verificada. |
+| Alertas de stock bajo | Estado textual en tabla; panel y contadores pendientes. |
 | Indicadores dinámicos | Pendientes. |
-| Búsqueda y filtrado | Pendientes de implementación o comprobación. |
+| Búsqueda y filtrado | Controles visuales existentes; lógica pendiente. |
 | Accesibilidad | Pendiente de evaluación formal. |
 | Diseño adaptable | Pendiente de evaluación formal. |
 | GitHub Actions | Configurado. |
-| GitHub Pages | Publicación establecida. |
+| GitHub Pages | Despliegue manual configurado; estado remoto no verificado. |
 | Backend | No incorporado. |
 | API REST | No incorporada. |
 | Base de datos centralizada | No incorporada. |

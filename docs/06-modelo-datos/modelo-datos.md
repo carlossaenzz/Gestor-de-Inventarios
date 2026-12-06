@@ -6,7 +6,7 @@ El modelo de datos define la información necesaria para el funcionamiento del G
 
 La versión v1.0.0 utiliza objetos y arrays de JavaScript persistidos mediante `localStorage`. No dispone de una base de datos centralizada ni de un backend propio. Este documento distingue el modelo local documentado de las propuestas de evolución empresarial.
 
-Las estructuras originales son referencias conceptuales: los nombres exactos, tipos, claves y atributos efectivamente persistidos deberán contrastarse con el código antes de declarar verificado el modelo.
+Las tablas del modelo local describen las estructuras definidas en `js/registro.js`, `js/login.js`, `js/productos.js` y `js/storage.js`. Los ejemplos son conceptuales y la persistencia sigue pendiente de pruebas funcionales.
 
 ## 2. Objetivos
 
@@ -40,15 +40,15 @@ Representa una cuenta registrada para acceder a la aplicación demostrativa.
 
 | Campo | Tipo de referencia | Obligatorio en el modelo | Descripción |
 |---|---|---|---|
-| `id` | Number o String | Sí | Identificador interno; tipo y generación por verificar. |
+| `id` | Number | Sí | Generado mediante `Date.now()`; no se comprueban colisiones. |
 | `nombre` | String | Sí | Nombre del usuario. |
 | `email` | String | Sí | Correo electrónico válido y único en el conjunto local. |
 | `username` | String | Sí | Nombre de usuario único. |
 | `password` | String | Sí | Credencial del modelo demostrativo; no apta para producción. |
-| `rol` | String | Por verificar | Atributo conceptual del documento original; no implica autorización efectiva. |
-| `fechaRegistro` | String | Por verificar | Fecha de creación de la cuenta. |
+| `rol` | String | Sí en el objeto generado | Se asigna `"administrador"`; no implica autorización efectiva. |
+| `fechaRegistro` | String | Sí en el objeto generado | Fecha ISO generada mediante `toISOString()`. |
 
-Ejemplo conceptual con datos ficticios, no contrato de almacenamiento verificado:
+Ejemplo conceptual con datos ficticios; no representa un contrato de almacenamiento verificado:
 
 ```javascript
 const usuario = {
@@ -70,15 +70,15 @@ Representa un elemento registrado en el catálogo del inventario.
 
 | Campo | Tipo de referencia | Obligatorio en el modelo | Descripción |
 |---|---|---|---|
-| `id` | Number o String | Sí | Identificador interno único. |
-| `codigo` | String | Sí | Código visible y único dentro del inventario. |
+| `id` | Number | Sí | Generado mediante `Date.now()`; la unicidad exigida no se comprueba frente a colisiones. |
+| `codigo` | String | Sí | Código editable; debe ser único según RN-19, pero la implementación no comprueba duplicados. |
 | `nombre` | String | Sí | Nombre descriptivo. |
-| `categoria` | String | Sí | Clasificación textual; implementación por verificar (RF-15). |
+| `categoria` | String | Sí | Texto libre registrado, mostrado y editable (RF-15); sin catálogo independiente. |
 | `precio` | Number | Sí | Precio del producto, finito y no negativo según el modelo original. |
 | `cantidad` | Number | Sí | Existencias registradas, enteras y no negativas en el modelo inicial. |
 | `stockMinimo` | Number | Sí | Umbral de alerta, finito y no negativo. |
-| `fechaCreacion` | String | Por verificar | Fecha de registro prevista. |
-| `fechaActualizacion` | String o null | No; por verificar | Fecha de modificación, cuando exista. |
+| `fechaCreacion` | String | Sí en el objeto generado | Fecha ISO asignada al crear. |
+| `fechaActualizacion` | String | Sí en el objeto generado | ISO al crear; `toDateString()` al editar. La inconsistencia de formato es un defecto identificado. |
 
 ```javascript
 const producto = {
@@ -94,7 +94,7 @@ const producto = {
 };
 ```
 
-Este ejemplo conserva la estructura conceptual original. Las fechas y el tipo de identificador requieren verificación. En caso de que las validaciones reales del precio excluyan el cero, deberá resolverse esa diferencia entre código y especificación antes de aprobar el contrato.
+El ejemplo es conceptual. En el código actual, los productos usan identificadores generados con `Date.now()` y las fechas descritas en la tabla; `fechaActualizacion` no empieza con `null`. El formulario admite precio cero mediante `min="0"`. JavaScript convierte los campos con `Number()`, pero no comprueba si son números finitos ni si están dentro de los rangos permitidos. Estas validaciones están incompletas y siguen pendientes de pruebas funcionales.
 
 Reglas relacionadas: RN-01, RN-02, RN-19, RN-20, RN-21, RN-22 y RN-23. Requisitos: RF-07 y RF-10 a RF-17.
 
@@ -102,11 +102,11 @@ Reglas relacionadas: RN-01, RN-02, RN-19, RN-20, RN-21, RN-22 y RN-23. Requisito
 
 Representa el estado de acceso demostrativo en el navegador. No constituye una sesión segura gestionada por un servidor.
 
-| Campo conceptual | Tipo | Descripción |
+| Campo identificado | Tipo | Descripción |
 |---|---|---|
-| `usuarioId` | Number o String | Referencia al usuario. |
+| `usuarioId` | Number | Copia del ID del usuario encontrado durante el login. |
 | `username` | String | Nombre de usuario asociado. |
-| `fechaInicio` | String | Fecha de inicio prevista. |
+| `fechaInicio` | String | Fecha ISO asignada al iniciar sesión. |
 
 ```javascript
 const sesion = {
@@ -116,13 +116,13 @@ const sesion = {
 };
 ```
 
-La estructura exacta deberá verificarse en `storage.js` y `login.js`. La sesión no debe duplicar la contraseña. El cierre de sesión deberá retirar únicamente la información de sesión y conservar cuentas y productos. Requisitos RF-03, RF-04, RF-05 y RF-08; RNF-06.
+`js/login.js` genera los tres campos de la tabla y `js/storage.js` los serializa. La sesión no contiene la contraseña, no tiene expiración y no valida su estructura al recuperarse. El cierre elimina únicamente la clave de sesión y conserva cuentas y productos. Requisitos RF-03, RF-04, RF-05 y RF-08; RNF-06.
 
 ### 4.4. Relaciones y alcance local
 
 Usuario y Sesión tienen una asociación conceptual de identificación. Producto es una colección del inventario local, independiente de la sesión. No existe una clave foránea implementada entre Sesión y Producto ni una relación de propiedad entre usuario y producto.
 
-Los usuarios del mismo origen web y perfil del navegador comparten el inventario local según el modelo original. No existe separación por usuario, empresa, dispositivo ni sincronización remota.
+Los usuarios del mismo origen web y perfil del navegador comparten el inventario local. No existe separación por usuario o empresa; cada origen y perfil mantiene su propio almacenamiento, sin sincronización entre dispositivos.
 
 ### 4.5. Identificador interno y código comercial
 
@@ -132,7 +132,7 @@ Los usuarios del mismo origen web y perfil del navegador comparten el inventario
 const identificacion = { id: 15, codigo: "P001" };
 ```
 
-La generación de identificadores y la posibilidad de modificar códigos deberán verificarse en el código. No se reutilizarán identificadores internos cuando existan relaciones históricas futuras.
+El código genera identificadores con `Date.now()` y permite modificar códigos en el formulario de edición, sin comprobar duplicados. La tabla muestra nombre, categoría, precio, cantidad y estado; el código comercial se consulta en el formulario. No se reutilizarán identificadores internos cuando existan relaciones históricas futuras.
 
 ## 5. Colecciones de datos
 
@@ -145,7 +145,7 @@ const productos = [
 ];
 ```
 
-La colección de usuarios sigue el mismo principio de organización. Estos ejemplos son ilustrativos, no datos reales ni una reproducción comprobada del almacenamiento.
+La colección de usuarios se organiza de la misma forma. Los ejemplos usan datos ficticios para explicar la estructura; no muestran datos reales del navegador.
 
 ## 6. Datos almacenados y calculados
 
@@ -155,7 +155,7 @@ La colección de usuarios sigue el mismo principio de organización. Estos ejemp
 | Cantidad y stock mínimo | Almacenado | Valores utilizados para calcular alertas. |
 | Estado de stock | Calculado | Comparación entre cantidad y mínimo. |
 | Total de productos | Calculado | Número de registros. Indicador pendiente. |
-| Productos con stock bajo | Calculado | Número de productos que cumplen RN-22. |
+| Productos con stock bajo | Calculado previsto | Número de productos que cumplen RN-22; contador pendiente. |
 | Número de categorías | Calculado | Categorías distintas válidas; indicador por evaluar. |
 | Total de unidades | Calculado | Suma de cantidades, únicamente si son comparables. Indicador pendiente. |
 | Valor estimado | Calculado | Suma de cantidad por precio registrado, si se aprueba dicho indicador. No equivale a valoración contable. |
@@ -182,7 +182,7 @@ No es necesario persistir el estado derivado en el modelo local, pues puede reca
 
 ## 7. Categorías
 
-En el modelo inicial `categoria` es una propiedad textual del producto. No existe un CRUD independiente de categorías aprobado para la versión actual. La clasificación debe verificarse (RF-15) y el filtrado permanece pendiente (RF-16).
+En el modelo inicial, `categoria` es una propiedad de texto del producto. La versión actual no contempla un CRUD independiente de categorías aprobado. Es posible asignar, mostrar y editar la categoría como texto libre (RF-15), aunque falta verificar su funcionamiento con pruebas. El filtrado sigue pendiente (RF-16).
 
 En etapas posteriores, RF-26 y RF-27 podrán incorporar un catálogo independiente de categorías y subcategorías, con identificadores y referencias desde los productos. La migración deberá tratar nombres repetidos, variantes y datos incompletos sin perder información.
 
@@ -207,17 +207,17 @@ La clave `productos` es ilustrativa. `JSON.stringify()` convierte la estructura 
 
 ### 8.2. Claves de almacenamiento
 
-| Clave prevista en el documento original | Contenido | Estado |
+| Clave utilizada en `js/storage.js` | Contenido | Estado de revisión |
 |---|---|---|
-| `crudInventario_productos` | Colección de productos | Por verificar |
-| `crudInventario_usuarios` | Colección de usuarios | Por verificar |
-| `crudInventario_sesion` | Sesión activa | Por verificar |
+| `crudInventario_productos` | Colección de productos | Identificada en `PRODUCTS_KEY`; ejecución no verificada. |
+| `crudInventario_usuarios` | Colección de usuarios | Identificada en `USERS_KEY`; ejecución no verificada. |
+| `crudInventario_sesion` | Sesión activa | Identificada en `SESSION_KEY`; ejecución no verificada. |
 
-No renombrar claves ni migrar información hasta comprobar las constantes y llamadas reales a `localStorage` en el código. Los identificadores de constantes y los valores de las claves no son necesariamente iguales.
+`js/storage.js` lee y escribe estas claves mediante `JSON.parse()` y `JSON.stringify()`. Cada escritura reemplaza el objeto o la colección completos. Si falta una clave, devuelve `[]` para usuarios y productos, y `null` para la sesión. No maneja errores de JSON o almacenamiento ni valida las estructuras recuperadas. La clave `productos` de los ejemplos es ilustrativa; no es una de las claves reales. Cambiar claves o migrar datos requiere evaluación y autorización.
 
 ### 8.3. Gestión del almacenamiento
 
-La gestión de la persistencia se apoya en `js/storage.js` para facilitar la separación de responsabilidades. No se presupone que todas las operaciones estén centralizadas actualmente.
+Las llamadas a `localStorage` del código actual están centralizadas en `js/storage.js`; los demás scripts utilizan sus funciones.
 
 | Archivo | Responsabilidad general |
 |---|---|
@@ -227,7 +227,7 @@ La gestión de la persistencia se apoya en `js/storage.js` para facilitar la sep
 | `dashboard.js` | Control de acceso demostrativo e interacción del panel. |
 | `productos.js` | Operaciones asociadas con productos. |
 
-La distribución exacta de funciones se comprobará durante la revisión del manual técnico.
+`js/login.js` gestiona el cierre de sesión. `js/dashboard.js` comprueba la sesión y controla el menú lateral. Estos comportamientos siguen pendientes de verificación funcional.
 
 ### 8.4. Limitaciones
 
@@ -421,7 +421,7 @@ No se deberán migrar contraseñas de demostración como credenciales válidas d
 
 | ID | Diagrama | Estado |
 |---|---|---|
-| DM-01 | Modelo local | Referencia actual; atributos por verificar |
+| DM-01 | Modelo local | Referencia documental; el SVG conserva anotaciones por verificar y no se actualiza en esta intervención |
 | DM-02 | Flujo de persistencia | Referencia actual |
 | DM-03 | Modelo empresarial | Propuesta conceptual |
 | DM-04 | Modelo multiempresa | Propuesta conceptual |
@@ -448,11 +448,11 @@ Los modelos detallados podrán separarse progresivamente en documentos por módu
 
 **Persistencia actual:** localStorage con objetos y arrays JavaScript serializados mediante JSON.
 
-**Modelo local:** documentado; contrato exacto por contrastar con la implementación.
+**Modelo local:** nombres, tipos generados, claves y fechas contrastados por lectura del código; ejecución funcional no verificada.
 
 **Modelo empresarial y multiempresa:** propuestas conceptuales.
 
-**Pendiente:** confirmar claves, identificadores, atributos, tipos y fechas reales; definir tecnología, esquema lógico, integridad transaccional, aislamiento y migración en futuras etapas.
+**Pendiente:** verificar funcionalmente la persistencia y resolver los incumplimientos identificados; definir mediante revisión humana la tecnología, esquema lógico, integridad transaccional, aislamiento y migración en futuras etapas.
 
 ## 21. Documentos relacionados
 

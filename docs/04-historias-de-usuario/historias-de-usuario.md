@@ -234,7 +234,9 @@ Como visitante, quiero conocer las características y beneficios del Gestor de I
 
 **Puntos estimados:** 5.
 
-**Estado de implementación:** Implementado.
+**Estado de implementación:** Por verificar.
+
+**Implementación identificada:** Parcial. `js/registro.js` guarda la cuenta y limpia el formulario, pero solo muestra los resultados en consola y no redirige al login. El flujo completo sigue pendiente de verificación funcional.
 
 **Historia:**
 
@@ -276,7 +278,9 @@ La gestión segura de cuentas deberá implementarse posteriormente mediante una 
 
 **Puntos estimados:** 5.
 
-**Estado de implementación:** Implementado.
+**Estado de implementación:** Por verificar.
+
+**Implementación identificada:** Parcial. `js/login.js` compara las credenciales y crea la sesión, pero solo muestra los errores en consola. El login aplica `trim()` a la contraseña y el registro la guarda sin recortar. Esta diferencia provoca un defecto con los espacios al principio o al final de la contraseña, pendiente de corrección y prueba funcional.
 
 **Historia:**
 
@@ -343,7 +347,9 @@ Como usuario autenticado, quiero cerrar mi sesión para finalizar de manera cont
 
 **Puntos estimados:** 3.
 
-**Estado de implementación:** Implementado.
+**Estado de implementación:** Por verificar.
+
+**Implementación identificada:** Parcial. El dashboard comprueba la sesión al cargar. Si no existe, `js/dashboard.js` intenta redirigir a `../login.html` desde `pages/dashboard.html`, pero ese archivo no existe. Además, el listado de alertas no se actualiza. El flujo completo sigue pendiente de verificación funcional.
 
 **Historia:**
 
@@ -418,7 +424,9 @@ El valor estimado no deberá presentarse como una valoración contable si no exi
 
 **Puntos estimados:** 3.
 
-**Estado de implementación:** Implementado.
+**Estado de implementación:** Por verificar.
+
+**Implementación identificada:** Parcial. `js/productos.js` muestra «Stock bajo» en la tabla cuando `cantidad <= stockMinimo`. La sección `lowStockList` y los contadores de `pages/dashboard.html` todavía muestran contenido fijo. Su actualización está pendiente y el comportamiento no se ha verificado con pruebas funcionales.
 
 **Historia:**
 
@@ -515,7 +523,9 @@ Como usuario autenticado, quiero identificar visualmente la sección activa del 
 
 **Puntos estimados:** 5.
 
-**Estado de implementación:** Implementado.
+**Estado de implementación:** Por verificar.
+
+**Implementación identificada:** Parcial. `js/productos.js` registra y guarda productos, pero no comprueba si el código ya existe. El formulario usa restricciones HTML para los campos obligatorios y numéricos; el guardado no repite estas validaciones ni muestra un mensaje de éxito. Falta completar estos comportamientos y verificar el flujo con pruebas funcionales.
 
 **Historia:**
 
@@ -582,7 +592,9 @@ Como usuario autenticado, quiero visualizar los productos registrados para consu
 
 **Puntos estimados:** 5.
 
-**Estado de implementación:** Implementado.
+**Estado de implementación:** Por verificar.
+
+**Implementación identificada:** Parcial. `js/productos.js` permite editar y guardar productos, pero no comprueba códigos duplicados ni muestra un mensaje de éxito. Cancelar o cerrar el diálogo no restablece `productoEditandoId`, por lo que «Nuevo producto» conserva el estado de la edición anterior. El flujo completo sigue pendiente de verificación funcional.
 
 **Historia:**
 
@@ -686,7 +698,9 @@ Como usuario autenticado, quiero buscar productos por nombre o código para enco
 
 **Puntos estimados:** 3.
 
-**Estado de implementación:** Por verificar.
+**Estado de implementación:** Implementado.
+
+**Implementación identificada:** `js/productos.js` permite registrar, mostrar y editar la categoría como texto libre. No hay un catálogo independiente de categorías ni un filtro funcional. Este comportamiento sigue pendiente de verificación funcional.
 
 **Historia:**
 
@@ -753,7 +767,9 @@ Como usuario autenticado, quiero filtrar los productos por categoría para consu
 
 **Puntos estimados:** 3.
 
-**Estado de implementación:** Implementado.
+**Estado de implementación:** Por verificar.
+
+**Implementación identificada:** Parcial. `js/productos.js` permite editar y mostrar la cantidad. El formulario impide valores negativos mediante restricciones HTML, pero el guardado no repite esa validación. Las validaciones y la persistencia siguen pendientes de verificación funcional.
 
 **Historia:**
 

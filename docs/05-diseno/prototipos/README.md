@@ -39,7 +39,24 @@ La documentación visual evolucionará progresivamente conforme se consoliden la
 
 ## 4. Descripción de los prototipos
 
-### PT-01 — Dashboard mejorado
+### PT-01 — Página de inicio
+
+Representa una propuesta de evolución de la página pública del producto.
+
+Contempla:
+
+- Identidad visual.
+- Barra de navegación.
+- Presentación del producto.
+- Beneficios.
+- Características.
+- Llamadas a la acción.
+- Acceso al registro.
+- Acceso al inicio de sesión.
+
+El contenido comercial deberá ajustarse a las capacidades realmente disponibles en cada versión.
+
+### PT-02 — Dashboard mejorado
 
 Representa una propuesta de evolución visual del panel principal.
 
@@ -56,7 +73,7 @@ Contempla elementos como:
 
 Algunos elementos corresponden a funcionalidades pendientes o propuestas futuras.
 
-### PT-02 — Dashboard empresarial
+### PT-03 — Dashboard empresarial
 
 Representa una visión conceptual de la evolución del producto hacia una plataforma de gestión de inventarios y operaciones empresariales.
 
@@ -76,23 +93,6 @@ Contempla posibles capacidades relacionadas con:
 - Configuración empresarial.
 
 Su alcance es orientativo y estará sujeto a los requisitos y decisiones futuras del producto.
-
-### PT-03 — Página de inicio
-
-Representa una propuesta de evolución de la página pública del producto.
-
-Contempla:
-
-- Identidad visual.
-- Barra de navegación.
-- Presentación del producto.
-- Beneficios.
-- Características.
-- Llamadas a la acción.
-- Acceso al registro.
-- Acceso al inicio de sesión.
-
-El contenido comercial deberá ajustarse a las capacidades realmente disponibles en cada versión.
 
 ### PT-04 — Modales de gestión de productos
 
@@ -217,9 +217,9 @@ Donde:
 
 Ejemplos:
 
-- `PT-01-dashboard-mejorado.png`
-- `PT-02-dashboard-empresarial.png`
-- `PT-03-landing.png`
+- `PT-01-pagina-de-inicio.png`
+- `PT-02-dashboard-mejorado.png`
+- `PT-03-dashboard-empresarial-Saas.png`
 
 Los identificadores deberán conservarse durante la evolución de la documentación.
 
